@@ -25,10 +25,10 @@
     <button onclick="testAddOutfit()">添加穿搭</button>
     <button onclick="testRemoveOutfit()">删除穿搭</button>
     <button onclick="testUpdateAvatar()">更新形象</button>
-    <button onclick="testCompliment()">AI 夸夸</button>
-    <button onclick="testRecognize()">测试识别(mock)</button>
-    <button onclick="testPixel()">测试像素化</button>
-    <button onclick="testPixelFace()">测试像素脸</button>
+    <button onclick="testCompliment()">当前夸夸</button>
+    <button onclick="testRecognize()">识别并添加</button>
+    <button onclick="testPixel()">生成像素人</button>
+    <button onclick="testPrompt()">查看 Prompt</button>
   </div>
 
   <div id="output">等待测试...</div>
@@ -37,6 +37,7 @@
   <script src="js/mockData.js"></script>
   <script src="js/state.js"></script>
   <script src="js/api.js"></script>
+  <script src="js/main.js"></script>
   <script>
     var out = document.getElementById('output');
     function log(msg) {
@@ -45,26 +46,26 @@
     }
 
     window.addEventListener('app-state-change', function(e) {
-      log('[event] state changed | outfits: ' + e.detail.outfits.length + ' | avatar: ' + e.detail.avatar.hairStyle);
+      log('[event] state changed | outfits: ' + e.detail.outfits.length + ' | avatar: ' + e.detail.avatarAttributes.hairStyle);
     });
 
     function testState() {
       log('\n--- State Test ---');
       log('outfits count: ' + window.app.state.outfits.length);
       window.app.state.outfits.forEach(function(o) {
-        log('  - ' + o.id + ': ' + o.name + ' [' + o.tags.join(', ') + ']');
+        log('  - ' + o.id + ': ' + o.name + ' [' + o.clothingTags.join(', ') + ']');
       });
-      log('avatar: ' + JSON.stringify(window.app.state.avatar));
+      log('avatarAttributes: ' + JSON.stringify(window.app.state.avatarAttributes));
     }
 
     function testAddOutfit() {
       var outfit = {
         name: '测试穿搭_' + Date.now(),
         originalImageUrl: 'https://picsum.photos/seed/test/400/600',
-        pixelImageUrl: null,
-        tags: ['T恤', '短裤', '运动', '黑色'],
+        pixelAvatarUrl: null,
+        clothingTags: ['T恤', '短裤', '运动', '黑色'],
         buyLink: '#',
-        isPixelGenerated: false
+        isGenerated: false
       };
       window.app.addOutfit(outfit);
       log('[test] added outfit: ' + outfit.name);
@@ -84,47 +85,53 @@
     function testUpdateAvatar() {
       var styles = ['short', 'long', 'ponytail'];
       var tones = ['light', 'medium', 'dark'];
-      window.app.updateAvatar({
+      window.app.updateAvatarAttributes({
         hairStyle: styles[Math.floor(Math.random() * 3)],
         skinTone: tones[Math.floor(Math.random() * 3)],
-        hasGlasses: !window.app.state.avatar.hasGlasses
+        hasGlasses: !window.app.state.avatarAttributes.hasGlasses
       });
-      log('[test] avatar updated: ' + JSON.stringify(window.app.state.avatar));
+      log('[test] avatar updated: ' + JSON.stringify(window.app.state.avatarAttributes));
     }
 
     async function testCompliment() {
       log('\n--- Compliment Test ---');
-      log('[test] calling getCompliment...');
-      var tags = window.app.state.outfits.length > 0 ? window.app.state.outfits[0].tags : ['时尚', '好看'];
-      var result = await window.app.api.getCompliment(tags);
+      if (window.app.state.outfits.length > 0) {
+        window.app.setCurrentOutfitId(window.app.state.outfits[0].id);
+      }
+      log('[test] calling getCurrentOutfitCompliment...');
+      var result = await window.app.getCurrentOutfitCompliment();
       log('[test] compliment: ' + result);
     }
 
     async function testRecognize() {
-      log('\n--- Recognize Test (will use mock) ---');
-      var result = await window.app.api.recognizeClothing('data:image/png;base64,iVBORw0KGgo=');
-      log('[test] recognized: ' + JSON.stringify(result));
+      log('\n--- Recognize + Add Test (will use mock) ---');
+      var result = await window.app.recognizeAndAddOutfit('data:image/png;base64,iVBORw0KGgo=');
+      log('[test] added by recognize: ' + JSON.stringify(result));
     }
 
     async function testPixel() {
-      log('\n--- Pixel Test ---');
-      var url = await window.app.api.imgToPixel('data:image/png;base64,iVBORw0KGgo=');
-      log('[test] pixel image generated (dataURL length: ' + url.length + ')');
-      var img = document.createElement('img');
-      img.src = url;
-      img.width = 100; img.height = 100;
-      document.getElementById('avatar-preview').appendChild(img);
+      log('\n--- Pixel Avatar Test ---');
+      var first = window.app.state.outfits[0];
+      if (!first) {
+        log('[test] no outfit available');
+        return;
+      }
+
+      var url = await window.app.generatePixelAvatarForOutfit(first.id);
+      log('[test] pixel avatar url: ' + url);
+
+      if (url) {
+        var img = document.createElement('img');
+        img.src = url;
+        img.width = 100;
+        img.height = 100;
+        document.getElementById('avatar-preview').appendChild(img);
+      }
     }
 
-    async function testPixelFace() {
-      log('\n--- Pixel Face Test ---');
-      var url = await window.app.api.faceToPixel('data:image/png;base64,iVBORw0KGgo=');
-      log('[test] pixel face generated (dataURL length: ' + url.length + ')');
-      var img = document.createElement('img');
-      img.src = url;
-      img.width = 64; img.height = 64;
-      img.style.imageRendering = 'pixelated';
-      document.getElementById('avatar-preview').appendChild(img);
+    function testPrompt() {
+      log('\n--- Prompt Test ---');
+      log('[test] prompt: ' + window.app.getAvatarPrompt());
     }
 
     log('modules loaded. ready to test.');
