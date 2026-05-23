@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>穿搭小镇 - 后端逻辑测试</title>
+  <style>
+    body { font-family: monospace; background: #1a1a2e; color: #eee; padding: 20px; }
+    h1 { color: #FF6B6B; font-size: 18px; }
+    .status { color: #4ECDC4; margin: 4px 0; }
+    .error { color: #FF6B6B; }
+    button { background: #4ECDC4; color: #1a1a2e; border: none; padding: 8px 16px; margin: 4px; cursor: pointer; font-family: monospace; font-weight: bold; }
+    button:hover { background: #45B7D1; }
+    #output { background: #16213e; padding: 12px; margin-top: 12px; white-space: pre-wrap; max-height: 400px; overflow-y: auto; font-size: 13px; }
+    #avatar-preview { margin-top: 12px; }
+    #avatar-preview img { border: 2px solid #4ECDC4; image-rendering: pixelated; }
+  </style>
+</head>
+<body>
+  <h1>[ 穿搭小镇 ] 后端逻辑测试面板</h1>
+  <p class="status">打开浏览器控制台 (F12) 查看详细日志</p>
+
+  <div>
+    <button onclick="testState()">测试 State</button>
+    <button onclick="testAddOutfit()">添加穿搭</button>
+    <button onclick="testRemoveOutfit()">删除穿搭</button>
+    <button onclick="testUpdateAvatar()">更新形象</button>
+    <button onclick="testCompliment()">AI 夸夸</button>
+    <button onclick="testRecognize()">测试识别(mock)</button>
+    <button onclick="testPixel()">测试像素化</button>
+    <button onclick="testPixelFace()">测试像素脸</button>
+  </div>
+
+  <div id="output">等待测试...</div>
+  <div id="avatar-preview"></div>
+
+  <script src="js/mockData.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/api.js"></script>
+  <script>
+    var out = document.getElementById('output');
+    function log(msg) {
+      out.textContent += '\n' + msg;
+      out.scrollTop = out.scrollHeight;
+    }
+
+    window.addEventListener('app-state-change', function(e) {
+      log('[event] state changed | outfits: ' + e.detail.outfits.length + ' | avatar: ' + e.detail.avatar.hairStyle);
+    });
+
+    function testState() {
+      log('\n--- State Test ---');
+      log('outfits count: ' + window.app.state.outfits.length);
+      window.app.state.outfits.forEach(function(o) {
+        log('  - ' + o.id + ': ' + o.name + ' [' + o.tags.join(', ') + ']');
+      });
+      log('avatar: ' + JSON.stringify(window.app.state.avatar));
+    }
+
+    function testAddOutfit() {
+      var outfit = {
+        name: '测试穿搭_' + Date.now(),
+        originalImageUrl: 'https://picsum.photos/seed/test/400/600',
+        pixelImageUrl: null,
+        tags: ['T恤', '短裤', '运动', '黑色'],
+        buyLink: '#',
+        isPixelGenerated: false
+      };
+      window.app.addOutfit(outfit);
+      log('[test] added outfit: ' + outfit.name);
+    }
+
+    function testRemoveOutfit() {
+      var outfits = window.app.state.outfits;
+      if (outfits.length === 0) {
+        log('[test] no outfits to remove');
+        return;
+      }
+      var last = outfits[outfits.length - 1];
+      window.app.removeOutfit(last.id);
+      log('[test] removed outfit: ' + last.name);
+    }
+
+    function testUpdateAvatar() {
+      var styles = ['short', 'long', 'ponytail'];
+      var tones = ['light', 'medium', 'dark'];
+      window.app.updateAvatar({
+        hairStyle: styles[Math.floor(Math.random() * 3)],
+        skinTone: tones[Math.floor(Math.random() * 3)],
+        hasGlasses: !window.app.state.avatar.hasGlasses
+      });
+      log('[test] avatar updated: ' + JSON.stringify(window.app.state.avatar));
+    }
+
+    async function testCompliment() {
+      log('\n--- Compliment Test ---');
+      log('[test] calling getCompliment...');
+      var tags = window.app.state.outfits.length > 0 ? window.app.state.outfits[0].tags : ['时尚', '好看'];
+      var result = await window.app.api.getCompliment(tags);
+      log('[test] compliment: ' + result);
+    }
+
+    async function testRecognize() {
+      log('\n--- Recognize Test (will use mock) ---');
+      var result = await window.app.api.recognizeClothing('data:image/png;base64,iVBORw0KGgo=');
+      log('[test] recognized: ' + JSON.stringify(result));
+    }
+
+    async function testPixel() {
+      log('\n--- Pixel Test ---');
+      var url = await window.app.api.imgToPixel('data:image/png;base64,iVBORw0KGgo=');
+      log('[test] pixel image generated (dataURL length: ' + url.length + ')');
+      var img = document.createElement('img');
+      img.src = url;
+      img.width = 100; img.height = 100;
+      document.getElementById('avatar-preview').appendChild(img);
+    }
+
+    async function testPixelFace() {
+      log('\n--- Pixel Face Test ---');
+      var url = await window.app.api.faceToPixel('data:image/png;base64,iVBORw0KGgo=');
+      log('[test] pixel face generated (dataURL length: ' + url.length + ')');
+      var img = document.createElement('img');
+      img.src = url;
+      img.width = 64; img.height = 64;
+      img.style.imageRendering = 'pixelated';
+      document.getElementById('avatar-preview').appendChild(img);
+    }
+
+    log('modules loaded. ready to test.');
+    testState();
+  </script>
+</body>
+</html>
