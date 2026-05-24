@@ -41,6 +41,48 @@ function ChatScreen({ onBack, onTabChange }) {
     }
   };
 
+  const sendAiMessage = async (text) => {
+    const safeText = String(text || '').trim();
+    if (!safeText || aiThinking) return;
+
+    const history = messages
+      .filter((msg) => msg && (msg.from === 'user' || msg.from === 'ai') && typeof msg.text === 'string')
+      .map((msg) => ({ from: msg.from, text: msg.text }));
+    const userMessage = { id: Date.now(), from: 'user', text: safeText };
+
+    setMessages((prev) => [...prev, userMessage]);
+    setInputText('');
+    setShowOutfitPicker(false);
+    setAiThinking(true);
+
+    try {
+      if (typeof window.app?.chatWithBestie !== 'function') {
+        throw new Error('local ai bestie chain unavailable');
+      }
+
+      const reply = await window.app.chatWithBestie(safeText, { history });
+      const normalizedReply = String(reply || '').trim();
+      if (!normalizedReply) {
+        throw new Error('empty ai bestie reply');
+      }
+
+      setMessages((prev) => [...prev, { id: Date.now() + 1, from: 'ai', text: normalizedReply }]);
+    } catch (error) {
+      if (typeof window.app?.api?.recordFrontendEvent === 'function') {
+        window.app.api.recordFrontendEvent('error', 'ai_bestie', 'chat_screen_real_reply_failed', {
+          messageLength: safeText.length
+        }, error);
+      }
+      setMessages((prev) => [...prev, {
+        id: Date.now() + 1,
+        from: 'ai',
+        text: '本地 AI 闺蜜链路还没有连通，请先确认服务已启动并配置了 LLM_API_KEY。'
+      }]);
+    } finally {
+      setAiThinking(false);
+    }
+  };
+
   const quickReplies = ['换一组看看', '告诉我原因'];
 
   return (
@@ -144,11 +186,11 @@ function ChatScreen({ onBack, onTabChange }) {
         <input
           value={inputText}
           onChange={(e) => setInputText(e.target.value)}
-          onKeyDown={(e) => e.key === 'Enter' && sendMessage(inputText)}
+          onKeyDown={(e) => e.key === 'Enter' && sendAiMessage(inputText)}
           placeholder="和闺蜜聊聊穿搭吧~"
           style={{ flex: 1, padding: '10px 16px', borderRadius: 24, border: `1.5px solid ${COLORS.border}`, background: COLORS.page, fontSize: 14, fontFamily: FONT, outline: 'none', color: COLORS.text }} />
         
-        <div onClick={() => sendMessage(inputText)} style={{ width: 38, height: 38, borderRadius: 19, background: `linear-gradient(135deg, ${COLORS.primary}, ${COLORS.primaryDark})`, display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', flexShrink: 0 }}>
+        <div onClick={() => sendAiMessage(inputText)} style={{ width: 38, height: 38, borderRadius: 19, background: `linear-gradient(135deg, ${COLORS.primary}, ${COLORS.primaryDark})`, display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', flexShrink: 0 }}>
           {IC.send('#fff', 18)}
         </div>
       </div>

@@ -255,19 +255,29 @@ function ChibiAvatar({ hairStyle = 0, hasGlasses = false, skinIdx = 0, outfitIdx
 
 /* ─── Outfit Card ─── */
 function OutfitCard({ outfit, onTap, small = false }) {
-  const [liked, setLiked] = React.useState(outfit.liked);
-  const charImg = OUTFIT_CHAR_MAP[outfit.outfit % OUTFIT_CHAR_MAP.length];
+  const [liked, setLiked] = React.useState(Boolean(outfit?.liked));
+  const tags = getOutfitTags(outfit);
   // small: 收藏夹3列 ~80px高; normal: 衣橱2列 ~140px高
   const imgH = small ? 70 : 130;
   return (
     <div onClick={onTap} style={{ cursor: 'pointer', flex: '0 0 auto' }}>
       <div style={{ position: 'relative', borderRadius: 14, overflow: 'hidden', background: 'linear-gradient(180deg,#FFFFFF 0%,#FDFAFE 100%)', border: '1px solid #F0ECF5', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: small ? '6px' : '10px 6px 6px', aspectRatio: small ? '3/4' : '3/5' }}>
-        <img src={charImg} alt={outfit.name} style={{ height: imgH, maxWidth: '95%', objectFit: 'contain' }} />
+        <OutfitImage outfit={outfit} alt={outfit?.name} style={{ height: imgH, maxWidth: '95%', objectFit: 'contain' }} />
         <div onClick={(e) => { e.stopPropagation(); setLiked(!liked); }} style={{ position: 'absolute', top: 6, right: 6, cursor: 'pointer' }}>
           {liked ? IC.heartFill(COLORS.heart, 14) : IC.heart('#ccc', 14)}
         </div>
+        {!small && outfit?.pixelAvatarUrl && (
+          <div style={{ position: 'absolute', left: 6, top: 6, borderRadius: 999, padding: '2px 6px', background: COLORS.primaryBgDeep, color: COLORS.primaryDark, fontSize: 9, fontWeight: 700 }}>
+            已生成
+          </div>
+        )}
       </div>
-      {!small && <div style={{ marginTop: 5, fontSize: 11, color: COLORS.text, textAlign: 'center', fontFamily: FONT, fontWeight: 500, lineHeight: 1.3 }}>{outfit.name}</div>}
+      {!small && <div style={{ marginTop: 5, fontSize: 11, color: COLORS.text, textAlign: 'center', fontFamily: FONT, fontWeight: 600, lineHeight: 1.3 }}>{outfit?.name || '未命名穿搭'}</div>}
+      {!small && tags.length > 0 && (
+        <div style={{ marginTop: 2, fontSize: 9, color: COLORS.textMuted, textAlign: 'center', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+          {tags.slice(0, 3).join(' / ')}
+        </div>
+      )}
     </div>
   );
 }
@@ -314,6 +324,124 @@ function useToast() {
   return { show, ToastUI };
 }
 
+/* ─── Runtime app state helpers ─── */
+function getAppStateSnapshot() {
+  const state = window.app?.state;
+  return {
+    outfits: Array.isArray(state?.outfits) ? state.outfits : [],
+    collections: Array.isArray(state?.collections) ? state.collections : [],
+    avatarAttributes: state?.avatarAttributes || {},
+    currentOutfitId: state?.currentOutfitId || null
+  };
+}
+
+function useAppStateSnapshot() {
+  const [snapshot, setSnapshot] = React.useState(getAppStateSnapshot);
+
+  React.useEffect(() => {
+    const handleChange = (event) => {
+      setSnapshot({
+        outfits: Array.isArray(event?.detail?.outfits) ? event.detail.outfits : [],
+        collections: Array.isArray(event?.detail?.collections) ? event.detail.collections : [],
+        avatarAttributes: event?.detail?.avatarAttributes || {},
+        currentOutfitId: event?.detail?.currentOutfitId || null
+      });
+    };
+
+    window.addEventListener('app-state-change', handleChange);
+    return () => window.removeEventListener('app-state-change', handleChange);
+  }, []);
+
+  return snapshot;
+}
+
+function getFallbackOutfitImage(outfit) {
+  const rawIndex = Number(outfit?.outfit);
+  const index = Number.isFinite(rawIndex) ? Math.abs(Math.floor(rawIndex)) : 0;
+  return OUTFIT_CHAR_MAP[index % OUTFIT_CHAR_MAP.length] || ASSETS.characters.default;
+}
+
+function getOutfitDescription(outfit) {
+  const summary = String(outfit?.featureJson?.summary || '').trim();
+  const featureText = String(outfit?.featureText || '').trim();
+  const tags = Array.isArray(outfit?.clothingTags) ? outfit.clothingTags.filter(Boolean).join('、') : '';
+  return featureText || summary || tags || outfit?.name || '暂无配装描述';
+}
+
+function getOutfitProducts(outfit) {
+  return Array.isArray(outfit?.productLinks) ? outfit.productLinks.filter((item) => item && item.url) : [];
+}
+
+function getOutfitTags(outfit) {
+  const tags = Array.isArray(outfit?.clothingTags) ? outfit.clothingTags.filter(Boolean) : [];
+  if (tags.length > 0) {
+    return tags;
+  }
+
+  return String(outfit?.name || '')
+    .split(/[+、\s]+/)
+    .map((item) => item.trim())
+    .filter(Boolean);
+}
+
+function getOutfitSourceLabel(outfit) {
+  return outfit?.sourceLabel || outfit?.source || '识别入衣橱';
+}
+
+function formatOutfitSavedDate(outfit) {
+  if (outfit?.date) {
+    return `2026-${outfit.date}`;
+  }
+
+  const raw = outfit?.savedAt;
+  if (!raw) {
+    return '';
+  }
+
+  const date = new Date(raw);
+  if (Number.isNaN(date.getTime())) {
+    return '';
+  }
+
+  return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
+}
+
+function classifyOutfitCategory(outfit) {
+  const text = [outfit?.name, outfit?.featureText, ...(Array.isArray(outfit?.clothingTags) ? outfit.clothingTags : [])]
+    .join(' ')
+    .toLowerCase();
+
+  if (/通勤|职场|西装|衬衫|blazer|office|commute/.test(text)) return 'work';
+  if (/约会|date/.test(text)) return 'date';
+  if (/粉|甜美|裙|连衣裙|sweet/.test(text)) return 'sweet';
+  if (/休闲|牛仔|t恤|t-shirt|卫衣|casual|denim/.test(text)) return 'casual';
+  if (/黑|酷|街头|机车|cool|street/.test(text)) return 'cool';
+  return 'all';
+}
+
+function OutfitImage({ outfit, alt, style = {} }) {
+  const [failedPixelUrl, setFailedPixelUrl] = React.useState('');
+  const pixelUrl = String(outfit?.pixelAvatarUrl || '').trim();
+  const src = pixelUrl && failedPixelUrl !== pixelUrl ? pixelUrl : getFallbackOutfitImage(outfit);
+
+  React.useEffect(() => {
+    setFailedPixelUrl('');
+  }, [outfit?.id, pixelUrl]);
+
+  return (
+    <img
+      src={src}
+      alt={alt || outfit?.name || 'outfit'}
+      onError={() => {
+        if (pixelUrl && failedPixelUrl !== pixelUrl) {
+          setFailedPixelUrl(pixelUrl);
+        }
+      }}
+      style={style}
+    />
+  );
+}
+
 /* ─── Collection → Outfit Mapping ─── */
 const COLLECTION_OUTFIT_MAP = {
   1: [5, 1, 6],        // 特殊场合: 温柔甜酷风, 甜美粉色系, 日系森女风
@@ -352,6 +480,8 @@ const MOCK_PRODUCTS = [
 
 Object.assign(window, {
   COLORS, FONT, ASSETS, OUTFIT_CHAR_MAP, IC, AppStatusBar, NavHeader, TabBar,
-  AppButton, ChibiAvatar, OutfitCard, Sparkles, useToast, COLLECTION_OUTFIT_MAP,
-  MOCK_OUTFITS, MOCK_COLLECTIONS, MOCK_PRODUCTS
+  AppButton, ChibiAvatar, OutfitCard, Sparkles, useToast, getAppStateSnapshot,
+  useAppStateSnapshot, getFallbackOutfitImage, getOutfitDescription, getOutfitProducts,
+  getOutfitTags, getOutfitSourceLabel, formatOutfitSavedDate, classifyOutfitCategory,
+  OutfitImage, COLLECTION_OUTFIT_MAP, MOCK_OUTFITS, MOCK_COLLECTIONS, MOCK_PRODUCTS
 });
