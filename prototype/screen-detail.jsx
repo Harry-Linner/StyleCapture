@@ -155,7 +155,7 @@ function CollectionsScreen({ onBack, onOutfitTap, onTabChange }) {
         }
       </div>
 
-      <TabBar active="home" onChange={onTabChange || ((tab) => { if (tab === 'home') onBack && onBack(); })} />
+      <TabBar active="collections" onChange={onTabChange || ((tab) => { if (tab === 'home') onBack && onBack(); })} />
     </div>);
 
 }

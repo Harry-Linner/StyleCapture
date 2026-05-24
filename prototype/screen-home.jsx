@@ -1,14 +1,6 @@
 // screen-home.jsx — Home / Digital wardrobe screen
 
 function HomeScreen({ onOutfitTap, onTabChange, avatarConfig = {} }) {
-  const [subTab, setSubTab] = React.useState('wardrobe');
-  const quickTabs = [
-  { id: 'wardrobe', label: '衣橱', icon: IC.wardrobe, color: '#8B5CF6' },
-  { id: 'collections', label: '收藏夹', icon: (c) => IC.heartFill(c, 22), color: '#EC4899' },
-  { id: 'ai', label: 'AI闺蜜', icon: IC.robot, color: '#6366F1' },
-  { id: 'me', label: '我的', icon: IC.user, color: '#64748B' }];
-
-
   return (
     <div style={{ height: '100%', display: 'flex', flexDirection: 'column', background: COLORS.page, fontFamily: FONT }}>
       <AppStatusBar />
@@ -46,26 +38,6 @@ function HomeScreen({ onOutfitTap, onTabChange, avatarConfig = {} }) {
             <svg width="12" height="12" viewBox="0 0 24 24" fill={COLORS.green}><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" /></svg>
             保存形象
           </div>
-        </div>
-
-        {/* Quick tabs */}
-        <div style={{ display: 'flex', justifyContent: 'space-around', padding: '4px 16px 16px' }}>
-          {quickTabs.map((t) => {
-            const isActive = t.id === 'wardrobe' && subTab === 'wardrobe' || t.id === 'collections' && subTab === 'collections';
-            return (
-              <div key={t.id} onClick={() => {
-                if (t.id === 'ai') {onTabChange && onTabChange('ai');return;}
-                if (t.id === 'me') {onTabChange && onTabChange('profile');return;}
-                if (t.id === 'collections') {onTabChange && onTabChange('collections');return;}
-                setSubTab(t.id);
-              }} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 6, cursor: 'pointer' }}>
-                <div style={{ width: 52, height: 52, borderRadius: 16, background: isActive ? `${t.color}15` : COLORS.white, boxShadow: '0 1px 4px rgba(0,0,0,0.05)', display: 'flex', alignItems: 'center', justifyContent: 'center', transition: 'background 0.2s' }}>
-                  {typeof t.icon === 'function' ? t.icon(t.color, 26) : t.icon}
-                </div>
-                <span style={{ fontSize: 11, color: COLORS.textSec, fontWeight: 500 }}>{t.label}</span>
-              </div>);
-
-          })}
         </div>
 
         {/* Wardrobe section */}

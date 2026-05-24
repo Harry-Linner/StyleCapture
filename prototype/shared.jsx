@@ -79,25 +79,21 @@ function TabBar({ active = 'home', onChange }) {
   const tabs = [
   { id: 'home', label: '首页', icon: IC.home },
   { id: 'wardrobe', label: '衣橱', icon: IC.wardrobe },
-  { id: 'add', label: '', icon: null },
+  { id: 'collections', label: '收藏夹', icon: IC.bookmark },
   { id: 'ai', label: 'AI闺蜜', icon: IC.robot },
   { id: 'profile', label: '我的', icon: IC.user }];
 
   return (
     <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-around', padding: '8px 8px 28px', background: COLORS.white, borderTop: `1px solid ${COLORS.border}`, fontFamily: FONT, flexShrink: 0 }}>
       {tabs.map((t) => {
-        if (t.id === 'add') {
-          return (
-            <div key="add" onClick={() => onChange && onChange('add')} style={{ width: 48, height: 48, borderRadius: 24, background: `linear-gradient(135deg, ${COLORS.primary}, ${COLORS.primaryDark})`, display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', marginTop: -12, boxShadow: `0 4px 12px ${COLORS.primary}44` }}>
-              {IC.plus('#fff', 26)}
-            </div>);
-
-        }
         const isActive = active === t.id;
         const c = isActive ? COLORS.primary : COLORS.textMuted;
+        const iconSize = t.id === 'collections' ? 24 : 22;
         return (
-          <div key={t.id} onClick={() => onChange && onChange(t.id)} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 3, cursor: 'pointer', padding: '2px 8px' }}>
-            {t.icon(c, 22)}
+          <div key={t.id} onClick={() => onChange && onChange(t.id)} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 3, cursor: 'pointer', padding: '2px 8px', minWidth: 56 }}>
+            <div style={{ width: t.id === 'collections' ? 46 : 22, height: t.id === 'collections' ? 46 : 22, borderRadius: t.id === 'collections' ? 16 : 0, display: 'flex', alignItems: 'center', justifyContent: 'center', background: t.id === 'collections' ? (isActive ? `${COLORS.primary}15` : COLORS.white) : 'transparent', boxShadow: t.id === 'collections' ? '0 1px 4px rgba(0,0,0,0.05)' : 'none' }}>
+              {t.icon(c, iconSize)}
+            </div>
             <span style={{ fontSize: 10, color: c, fontWeight: isActive ? 600 : 400 }}>{t.label}</span>
           </div>);
 

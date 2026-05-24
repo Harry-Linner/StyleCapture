@@ -1,7 +1,7 @@
 // screen-onboarding.jsx — Welcome + Avatar creation screens
 
 /* ─── Welcome Screen ─── */
-function WelcomeScreen({ onStart, onLogin }) {
+function WelcomeScreen({ onStart }) {
   return (
     <div style={{ height: '100%', display: 'flex', flexDirection: 'column', background: 'linear-gradient(180deg,#F8F5FF 0%,#FFF5F9 40%,#FAF5FF 100%)', position: 'relative', overflow: 'hidden', fontFamily: FONT }}>
       <AppStatusBar />
@@ -39,22 +39,32 @@ function WelcomeScreen({ onStart, onLogin }) {
       </div>
 
       {/* Bottom actions */}
-      <div style={{ padding: '0 32px 32px', position: 'relative', zIndex: 1 }}>
+      <div style={{ padding: '0 32px 40px', position: 'relative', zIndex: 1 }}>
         <AppButton variant="primary" fullWidth onClick={onStart} style={{ padding:'11px 24px', fontSize:14, borderRadius:22 }}>开始创建形象</AppButton>
-        <div style={{ textAlign: 'center', marginTop: 12 }}>
-          <span style={{ fontSize: 12, color: COLORS.textMuted }}>已有账号？</span>
-          <span onClick={onLogin} style={{ fontSize: 12, color: COLORS.primary, fontWeight: 600, marginLeft: 4, cursor: 'pointer' }}>登录</span>
-        </div>
       </div>
     </div>);
 
 }
 
 /* ─── Avatar Creation Screen ─── */
-function AvatarScreen({ onBack, onComplete, onSkip }) {
+function AvatarScreen({
+  mode = 'create',
+  initialConfig = { hair: 0, glasses: false, skin: 0 },
+  onBack,
+  onComplete,
+  onSkip
+}) {
   const [activeTab, setActiveTab] = React.useState('hair');
-  const [config, setConfig] = React.useState({ hair: 0, glasses: false, skin: 0 });
+  const [config, setConfig] = React.useState(() => ({
+    hair: initialConfig.hair ?? 0,
+    glasses: Boolean(initialConfig.glasses),
+    skin: initialConfig.skin ?? 0
+  }));
   const [heartAnim, setHeartAnim] = React.useState(false);
+  const isEditMode = mode === 'edit';
+  const title = isEditMode ? '修改你的形象' : '创建你的形象';
+  const subtitle = isEditMode ? null : '让我们更了解你';
+  const completeLabel = isEditMode ? '保存修改' : '完成';
 
   const tabs = [
   { id: 'hair', label: '发型', icon: IC.hair },
@@ -90,8 +100,8 @@ function AvatarScreen({ onBack, onComplete, onSkip }) {
   return (
     <div style={{ height: '100%', display: 'flex', flexDirection: 'column', background: COLORS.page, fontFamily: FONT }}>
       <AppStatusBar />
-      <NavHeader title="创建你的形象" onBack={onBack} rightLabel="跳过" onRight={onSkip} />
-      <div style={{ textAlign: 'center', fontSize: 13, color: COLORS.textMuted, marginTop: 8, marginBottom: 16 }}>让我们更了解你</div>
+      <NavHeader title={title} onBack={onBack} {...(!isEditMode ? { rightLabel: '跳过', onRight: onSkip } : {})} />
+      {subtitle ? <div style={{ textAlign: 'center', fontSize: 13, color: COLORS.textMuted, marginTop: 8, marginBottom: 16 }}>{subtitle}</div> : <div style={{ height: 16 }}></div>}
 
       <div style={{ flex: 1, overflow: 'auto', display: 'flex', flexDirection: 'column' }}>
         {/* Avatar preview */}
@@ -161,7 +171,7 @@ function AvatarScreen({ onBack, onComplete, onSkip }) {
 
       {/* Complete button */}
       <div style={{ padding: '12px 24px 36px', flexShrink: 0 }}>
-        <AppButton variant="accent" fullWidth onClick={() => onComplete && onComplete(config)}>完成</AppButton>
+        <AppButton variant="accent" fullWidth onClick={() => onComplete && onComplete(config)}>{completeLabel}</AppButton>
       </div>
     </div>);
 

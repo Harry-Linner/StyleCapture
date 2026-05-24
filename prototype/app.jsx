@@ -14,7 +14,8 @@ function App() {
   };
 
   const goBack = () => {
-    if (screen === 'avatar') navigate('welcome', 'back');
+    if (screen === 'avatar-create') navigate('welcome', 'back');
+    else if (screen === 'avatar-edit') navigate('profile', 'back');
     else if (screen === 'detail') navigate('home', 'back');
     else if (screen === 'collections') navigate('home', 'back');
     else if (screen === 'chat') navigate('home', 'back');
@@ -25,10 +26,9 @@ function App() {
   const handleTabChange = (tab) => {
     if (tab === 'home') navigate('home');
     else if (tab === 'wardrobe') navigate('wardrobe');
+    else if (tab === 'collections') navigate('collections');
     else if (tab === 'ai') navigate('chat');
     else if (tab === 'profile') navigate('profile');
-    else if (tab === 'collections') navigate('collections');
-    else if (tab === 'add') { /* could open a modal */ }
   };
 
   const handleOutfitTap = (outfit) => {
@@ -36,17 +36,19 @@ function App() {
     navigate('detail');
   };
 
-  const handleAvatarComplete = (config) => {
+  const handleAvatarComplete = (config, target = 'home') => {
     setAvatarConfig(config);
-    navigate('home');
+    navigate(target);
   };
 
   const renderScreen = () => {
     switch(screen) {
       case 'welcome':
-        return <WelcomeScreen onStart={() => navigate('avatar')} onLogin={() => navigate('home')} />;
-      case 'avatar':
-        return <AvatarScreen onBack={goBack} onComplete={handleAvatarComplete} onSkip={() => navigate('home')} />;
+        return <WelcomeScreen onStart={() => navigate('avatar-create')} />;
+      case 'avatar-create':
+        return <AvatarScreen mode="create" initialConfig={{ hair: 0, glasses: false, skin: 0 }} onBack={() => navigate('welcome', 'back')} onComplete={(config) => handleAvatarComplete(config, 'home')} onSkip={() => navigate('home')} />;
+      case 'avatar-edit':
+        return <AvatarScreen mode="edit" initialConfig={avatarConfig} onBack={() => navigate('profile', 'back')} onComplete={(config) => handleAvatarComplete(config, 'profile')} />;
       case 'wardrobe':
         return <WardrobeScreen onOutfitTap={handleOutfitTap} onTabChange={handleTabChange} avatarConfig={avatarConfig} />;
       case 'home':
@@ -58,9 +60,9 @@ function App() {
       case 'collections':
         return <CollectionsScreen onBack={goBack} onOutfitTap={handleOutfitTap} onTabChange={handleTabChange} />;
       case 'profile':
-        return <ProfileScreen onBack={goBack} onTabChange={handleTabChange} avatarConfig={avatarConfig} onEditAvatar={() => navigate('avatar')} />;
+        return <ProfileScreen onBack={goBack} onTabChange={handleTabChange} avatarConfig={avatarConfig} onEditAvatar={() => navigate('avatar-edit')} />;
       default:
-        return <WelcomeScreen onStart={() => navigate('avatar')} />;
+        return <WelcomeScreen onStart={() => navigate('avatar-create')} />;
     }
   };
 
@@ -84,7 +86,6 @@ function ProfileScreen({ onBack, onTabChange, avatarConfig={}, onEditAvatar }) {
   const menuItems = [
     { icon: IC.edit, label: '修改形象', action: onEditAvatar },
     { icon: IC.bookmark, label: '收藏夹管理', action: () => onTabChange('collections') },
-    { icon: (c,s) => IC.heart(c,s), label: '我的喜欢', action: () => {} },
     { icon: IC.share, label: '分享给朋友', action: () => {} },
   ];
   const settingItems = [
@@ -114,7 +115,7 @@ function ProfileScreen({ onBack, onTabChange, avatarConfig={}, onEditAvatar }) {
 
         {/* Stats row */}
         <div style={{ display:'flex', justifyContent:'space-around', padding:'0 16px 20px' }}>
-          {[{ n:'48', l:'收藏穿搭' }, { n:'5', l:'收藏夹' }, { n:'12', l:'喜欢' }, { n:'3', l:'分享' }].map((s,i) => (
+          {[{ n:'48', l:'收藏穿搭' }, { n:'5', l:'收藏夹' }, { n:'3', l:'分享' }].map((s,i) => (
             <div key={i} style={{ textAlign:'center' }}>
               <div style={{ fontWeight:700, fontSize:20, color:COLORS.dark }}>{s.n}</div>
               <div style={{ fontSize:11, color:COLORS.textMuted, marginTop:2 }}>{s.l}</div>
