@@ -22,7 +22,7 @@ function DetailScreen({ outfit, onBack, onTabChange }) {
         <div style={{ margin: '0 16px 16px', display: 'flex', gap: 10 }}>
           {/* Left: avatar animation */}
           <div style={{ flex: 1, position: 'relative', borderRadius: 16, background: 'linear-gradient(180deg,#F3EEFF 0%,#FFF5F9 100%)', padding: '16px 8px', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', minHeight: 240 }}>
-            <img src={OUTFIT_CHAR_MAP[outfit.outfit % OUTFIT_CHAR_MAP.length]} alt={outfit.name} style={{ height: 160, objectFit: 'contain' }} />
+            <img src={OUTFIT_CHAR_MAP[outfit.outfit % OUTFIT_CHAR_MAP.length]} alt={outfit.name} style={{ height: 140, maxWidth: '85%', objectFit: 'contain' }} />
             <div style={{ display: 'flex', gap: 6, marginTop: 8 }}>
               <span style={{ fontSize: 10, background: COLORS.primaryBgDeep, color: COLORS.primary, padding: '2px 8px', borderRadius: 8, fontWeight: 500 }}>甜美系</span>
               <span style={{ fontSize: 10, background: COLORS.accentLight, color: COLORS.heart, padding: '2px 8px', borderRadius: 8, fontWeight: 500 }}>粉色调</span>
@@ -77,7 +77,7 @@ function DetailScreen({ outfit, onBack, onTabChange }) {
             {MOCK_PRODUCTS.map((p) =>
             <div key={p.id} style={{ cursor: 'pointer' }}>
                 <div style={{ aspectRatio: '1', borderRadius: 12, background: 'linear-gradient(135deg,#F3EEFF,#FFF5F9)', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: 6, overflow: 'hidden' }}>
-                  <img src={OUTFIT_CHAR_MAP[p.id % OUTFIT_CHAR_MAP.length]} alt={p.name} style={{ height: '80%', objectFit: 'contain' }} />
+                  <img src={OUTFIT_CHAR_MAP[p.id % OUTFIT_CHAR_MAP.length]} alt={p.name} style={{ height: 40, maxWidth: '80%', objectFit: 'contain' }} />
                 </div>
                 <div style={{ fontSize: 11, color: COLORS.text, lineHeight: 1.3, marginBottom: 2 }}>{p.name}</div>
                 <div style={{ fontSize: 12, color: COLORS.heart, fontWeight: 600 }}>¥{p.price}</div>

@@ -32,7 +32,7 @@ function HomeScreen({ onOutfitTap, onTabChange, avatarConfig = {} }) {
             <svg width="80" height="120" viewBox="0 0 80 120"><rect x="5" y="10" width="70" height="100" rx="4" fill={COLORS.primary} /><line x1="40" y1="10" x2="40" y2="110" stroke="white" strokeWidth="2" /><circle cx="36" cy="60" r="3" fill="white" /><circle cx="44" cy="60" r="3" fill="white" /><rect x="15" y="0" width="50" height="10" rx="3" fill={COLORS.primary} opacity="0.7" /></svg>
           </div>
           <Sparkles count={4} />
-          <img src={OUTFIT_CHAR_MAP[0]} alt="avatar" style={{ height: 200, objectFit: 'contain' }} />
+          <img src={OUTFIT_CHAR_MAP[0]} alt="avatar" style={{ height: 170, maxWidth: '60%', objectFit: 'contain' }} />
           {/* Save avatar button */}
           <div style={{ position: 'absolute', bottom: 12, right: 12, background: COLORS.white, borderRadius: 12, padding: '6px 12px', fontSize: 12, color: COLORS.green, fontWeight: 600, boxShadow: '0 2px 8px rgba(0,0,0,0.06)', display: 'flex', alignItems: 'center', gap: 4 }}>
             <svg width="12" height="12" viewBox="0 0 24 24" fill={COLORS.green}><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" /></svg>

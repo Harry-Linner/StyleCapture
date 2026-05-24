@@ -81,7 +81,7 @@ function WardrobeScreen({ onOutfitTap, onTabChange, avatarConfig={} }) {
 
           {/* Add new outfit */}
           <div style={{ cursor:'pointer' }}>
-            <div style={{ aspectRatio:'1/2', borderRadius:14, background:COLORS.white, border:`2px dashed ${COLORS.border}`, display:'flex', flexDirection:'column', alignItems:'center', justifyContent:'center', gap:6 }}>
+            <div style={{ aspectRatio:'3/5', borderRadius:14, background:COLORS.white, border:`2px dashed ${COLORS.border}`, display:'flex', flexDirection:'column', alignItems:'center', justifyContent:'center', gap:6 }}>
               {IC.plus(COLORS.textMuted, 28)}
               <span style={{ fontSize:11, color:COLORS.textMuted }}>添加套装</span>
             </div>

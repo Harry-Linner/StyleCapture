@@ -90,7 +90,7 @@ function ChatScreen({ onBack, onTabChange }) {
                   {[{ label: '方案 A', outfit: msg.outfitA }, { label: '方案 B', outfit: msg.outfitB }].map((plan, i) =>
               <div key={i} style={{ borderRadius: 16, background: COLORS.white, padding: 8, boxShadow: '0 2px 8px rgba(0,0,0,0.06)', width: 120 }}>
                       <div style={{ borderRadius: 12, background: 'linear-gradient(180deg,#F3EEFF,#FFF5F9)', padding: '8px 4px', display: 'flex', justifyContent: 'center', overflow: 'hidden' }}>
-                        <img src={OUTFIT_CHAR_MAP[plan.outfit.outfit % OUTFIT_CHAR_MAP.length]} alt={plan.label} style={{ height: 90, objectFit: 'contain' }} />
+                        <img src={OUTFIT_CHAR_MAP[plan.outfit.outfit % OUTFIT_CHAR_MAP.length]} alt={plan.label} style={{ height: 80, maxWidth: '90%', objectFit: 'contain' }} />
                       </div>
                       <div style={{ textAlign: 'center', marginTop: 6, fontSize: 12, color: COLORS.textSec, fontWeight: 500 }}>{plan.label}</div>
                     </div>

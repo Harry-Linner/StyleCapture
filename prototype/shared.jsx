@@ -243,15 +243,17 @@ function ChibiAvatar({ hairStyle = 0, hasGlasses = false, skinIdx = 0, outfitIdx
 function OutfitCard({ outfit, onTap, small = false }) {
   const [liked, setLiked] = React.useState(outfit.liked);
   const charImg = OUTFIT_CHAR_MAP[outfit.outfit % OUTFIT_CHAR_MAP.length];
+  // small: 收藏夹3列 ~80px高; normal: 衣橱2列 ~140px高
+  const imgH = small ? 70 : 130;
   return (
     <div onClick={onTap} style={{ cursor: 'pointer', flex: '0 0 auto' }}>
-      <div style={{ position: 'relative', borderRadius: 14, overflow: 'hidden', background: 'linear-gradient(180deg,#FFFFFF 0%,#FDFAFE 100%)', border: '1px solid #F0ECF5', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '8px 4px 4px', aspectRatio: small ? '1' : '3/5' }}>
-        <img src={charImg} alt={outfit.name} style={{ height: '90%', objectFit: 'contain' }} />
-        <div onClick={(e) => { e.stopPropagation(); setLiked(!liked); }} style={{ position: 'absolute', top: 8, right: 8, cursor: 'pointer' }}>
-          {liked ? IC.heartFill(COLORS.heart, 16) : IC.heart('#ccc', 16)}
+      <div style={{ position: 'relative', borderRadius: 14, overflow: 'hidden', background: 'linear-gradient(180deg,#FFFFFF 0%,#FDFAFE 100%)', border: '1px solid #F0ECF5', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: small ? '6px' : '10px 6px 6px', aspectRatio: small ? '3/4' : '3/5' }}>
+        <img src={charImg} alt={outfit.name} style={{ height: imgH, maxWidth: '95%', objectFit: 'contain' }} />
+        <div onClick={(e) => { e.stopPropagation(); setLiked(!liked); }} style={{ position: 'absolute', top: 6, right: 6, cursor: 'pointer' }}>
+          {liked ? IC.heartFill(COLORS.heart, 14) : IC.heart('#ccc', 14)}
         </div>
       </div>
-      {!small && <div style={{ marginTop: 6, fontSize: 12, color: COLORS.text, textAlign: 'center', fontFamily: FONT, fontWeight: 500 }}>{outfit.name}</div>}
+      {!small && <div style={{ marginTop: 5, fontSize: 11, color: COLORS.text, textAlign: 'center', fontFamily: FONT, fontWeight: 500, lineHeight: 1.3 }}>{outfit.name}</div>}
     </div>
   );
 }
