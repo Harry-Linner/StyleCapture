@@ -20,15 +20,18 @@ function DetailScreen({ outfit, onBack, onTabChange }) {
       <div style={{ flex: 1, overflow: 'auto' }}>
         {/* Outfit display — dual column */}
         <div style={{ margin: '0 16px 16px', display: 'flex', gap: 10 }}>
-          {/* Left: avatar animation */}
-          <div style={{ flex: 1, position: 'relative', borderRadius: 16, background: 'linear-gradient(180deg,#F3EEFF 0%,#FFF5F9 100%)', padding: '16px 8px', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', minHeight: 240 }}>
-            <ChibiAvatar size={150} hairStyle={outfit.hair || 0} hasGlasses={false} skinIdx={outfit.skin || 0} outfitIdx={outfit.outfit} showFull={true} />
-            <div style={{ display: 'flex', gap: 6, marginTop: 8 }}>
+          {/* Left: pixel art or avatar */}
+          <div style={{ flex: 1, position: 'relative', borderRadius: 16, background: 'linear-gradient(180deg,#F3EEFF 0%,#FFF5F9 100%)', padding: '16px 8px', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', minHeight: 240, overflow: 'hidden' }}>
+            {outfit.pixelPhotoUrl
+              ? <img src={outfit.pixelPhotoUrl} style={{ width: '100%', height: '100%', objectFit: 'contain', imageRendering: 'pixelated', position: 'absolute', inset: 0 }} alt="" />
+              : <ChibiAvatar size={150} hairStyle={outfit.hair || 0} hasGlasses={false} skinIdx={outfit.skin || 0} outfitIdx={outfit.outfit} showFull={true} />
+            }
+            <div style={{ display: 'flex', gap: 6, marginTop: 8, position: 'relative', zIndex: 1 }}>
               <span style={{ fontSize: 10, background: COLORS.primaryBgDeep, color: COLORS.primary, padding: '2px 8px', borderRadius: 8, fontWeight: 500 }}>甜美系</span>
               <span style={{ fontSize: 10, background: COLORS.accentLight, color: COLORS.heart, padding: '2px 8px', borderRadius: 8, fontWeight: 500 }}>粉色调</span>
             </div>
             {/* Side action buttons */}
-            <div style={{ position: 'absolute', left: 6, top: '50%', transform: 'translateY(-50%)', display: 'flex', flexDirection: 'column', gap: 6 }}>
+            <div style={{ position: 'absolute', left: 6, top: '50%', transform: 'translateY(-50%)', display: 'flex', flexDirection: 'column', gap: 6, zIndex: 2 }}>
               {sideActions.map((a, i) =>
               <div key={i} onClick={a.action} style={{ width: 28, height: 28, borderRadius: 14, background: 'rgba(0,0,0,0.2)', backdropFilter: 'blur(8px)', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer' }}>
                   {a.icon()}
@@ -36,15 +39,23 @@ function DetailScreen({ outfit, onBack, onTabChange }) {
               )}
             </div>
           </div>
-          {/* Right: real image placeholder */}
-          <div style={{ flex: 1, borderRadius: 16, background: '#F9FAFB', border: '1.5px dashed #E5E7EB', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', minHeight: 240, gap: 8, position: 'relative', overflow: 'hidden' }}>
-            {/* Simulated real outfit photo placeholder */}
-            <div style={{ width: '100%', height: '100%', position: 'absolute', inset: 0, background: 'linear-gradient(180deg,#FFF5F9 0%,#F3EEFF 50%,#EDE9FE 100%)', opacity: 0.4 }}></div>
-            <div style={{ position: 'relative', zIndex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 6 }}>
-              <svg width="40" height="40" viewBox="0 0 24 24" fill="none"><rect x="2" y="4" width="20" height="16" rx="3" stroke={COLORS.textMuted} strokeWidth="1.5"/><circle cx="8.5" cy="10" r="2" stroke={COLORS.textMuted} strokeWidth="1.5"/><path d="M2 16l5-4 3 2 5-5 7 7" stroke={COLORS.textMuted} strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg>
-              <span style={{ fontSize: 11, color: COLORS.textMuted, textAlign: 'center', lineHeight: 1.4 }}>真实穿搭图</span>
-              <span style={{ fontSize: 10, color: COLORS.primary, fontWeight: 500, padding: '3px 10px', borderRadius: 10, background: COLORS.primaryBgDeep, cursor: 'pointer' }}>上传图片</span>
-            </div>
+          {/* Right: real outfit photo or placeholder */}
+          <div style={{ flex: 1, borderRadius: 16, minHeight: 240, position: 'relative', overflow: 'hidden' }}>
+            {outfit.realPhotoUrl ? (
+              <>
+                <img src={outfit.realPhotoUrl} style={{ width: '100%', height: '100%', objectFit: 'cover' }} alt="" />
+                <div style={{ position: 'absolute', top: 8, left: 8, background: 'rgba(0,0,0,0.45)', borderRadius: 8, padding: '3px 10px', fontSize: 10, color: '#fff', fontFamily: FONT }}>真实穿搭</div>
+              </>
+            ) : (
+              <div style={{ width: '100%', height: '100%', background: '#F9FAFB', border: '1.5px dashed #E5E7EB', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 8 }}>
+                <div style={{ width: '100%', height: '100%', position: 'absolute', inset: 0, background: 'linear-gradient(180deg,#FFF5F9 0%,#F3EEFF 50%,#EDE9FE 100%)', opacity: 0.4 }}></div>
+                <div style={{ position: 'relative', zIndex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 6 }}>
+                  <svg width="40" height="40" viewBox="0 0 24 24" fill="none"><rect x="2" y="4" width="20" height="16" rx="3" stroke={COLORS.textMuted} strokeWidth="1.5"/><circle cx="8.5" cy="10" r="2" stroke={COLORS.textMuted} strokeWidth="1.5"/><path d="M2 16l5-4 3 2 5-5 7 7" stroke={COLORS.textMuted} strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg>
+                  <span style={{ fontSize: 11, color: COLORS.textMuted, textAlign: 'center', lineHeight: 1.4 }}>真实穿搭图</span>
+                  <span style={{ fontSize: 10, color: COLORS.primary, fontWeight: 500, padding: '3px 10px', borderRadius: 10, background: COLORS.primaryBgDeep, cursor: 'pointer' }}>上传图片</span>
+                </div>
+              </div>
+            )}
           </div>
         </div>
 

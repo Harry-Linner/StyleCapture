@@ -26,15 +26,16 @@ function HomeScreen({ onOutfitTap, onTabChange, avatarConfig = {} }) {
 
       <div style={{ flex: 1, overflow: 'auto' }}>
         {/* Character display area */}
-        <div style={{ position: 'relative', margin: '0 16px 12px', borderRadius: 20, background: 'linear-gradient(180deg,#FFFFFF 0%,#FBF8FF 50%,#FFF9FC 100%)', padding: '16px', display: 'flex', alignItems: 'center', justifyContent: 'center', minHeight: 220, overflow: 'hidden', border: '1px solid #F0ECF5' }}>
-          {/* Background wardrobe illustration */}
-          <div style={{ position: 'absolute', right: 12, top: 12, opacity: 0.15 }}>
-            <svg width="80" height="120" viewBox="0 0 80 120"><rect x="5" y="10" width="70" height="100" rx="4" fill={COLORS.primary} /><line x1="40" y1="10" x2="40" y2="110" stroke="white" strokeWidth="2" /><circle cx="36" cy="60" r="3" fill="white" /><circle cx="44" cy="60" r="3" fill="white" /><rect x="15" y="0" width="50" height="10" rx="3" fill={COLORS.primary} opacity="0.7" /></svg>
-          </div>
+        <div style={{ position: 'relative', margin: '0 16px 12px', borderRadius: 20, overflow: 'hidden', minHeight: 220, border: '1px solid #F0ECF5' }}>
+          {/* Wardrobe background photo */}
+          <img src="images/wardrobe-bg.png" alt="" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', opacity: 0.88 }} />
+          <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg, rgba(255,255,255,0.08) 0%, rgba(248,245,255,0.18) 100%)' }} />
           <Sparkles count={4} />
-          <ChibiAvatar size={200} hairStyle={avatarConfig.hair || 0} hasGlasses={avatarConfig.glasses || false} skinIdx={avatarConfig.skin || 0} outfitIdx={0} showFull={true} />
+          <div style={{ position: 'relative', zIndex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '16px', minHeight: 220 }}>
+            <ChibiAvatar size={200} hairStyle={avatarConfig.hair || 0} hasGlasses={avatarConfig.glasses || false} skinIdx={avatarConfig.skin || 0} outfitIdx={0} showFull={true} />
+          </div>
           {/* Save avatar button */}
-          <div style={{ position: 'absolute', bottom: 12, right: 12, background: COLORS.white, borderRadius: 12, padding: '6px 12px', fontSize: 12, color: COLORS.green, fontWeight: 600, boxShadow: '0 2px 8px rgba(0,0,0,0.06)', display: 'flex', alignItems: 'center', gap: 4 }}>
+          <div style={{ position: 'absolute', bottom: 12, right: 12, background: COLORS.white, borderRadius: 12, padding: '6px 12px', fontSize: 12, color: COLORS.green, fontWeight: 600, boxShadow: '0 2px 8px rgba(0,0,0,0.10)', display: 'flex', alignItems: 'center', gap: 4, zIndex: 2 }}>
             <svg width="12" height="12" viewBox="0 0 24 24" fill={COLORS.green}><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" /></svg>
             保存形象
           </div>

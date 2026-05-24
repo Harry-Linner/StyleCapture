@@ -1,6 +1,6 @@
 // screen-wardrobe.jsx — Wardrobe screen showing full outfits (套装)
 
-function WardrobeScreen({ onOutfitTap, onTabChange, avatarConfig={} }) {
+function WardrobeScreen({ onOutfitTap, onTabChange, avatarConfig={}, onAddNew }) {
   const [activeCategory, setActiveCategory] = React.useState('all');
 
   const categories = [
@@ -37,7 +37,7 @@ function WardrobeScreen({ onOutfitTap, onTabChange, avatarConfig={} }) {
             {IC.filter(COLORS.textSec, 14)}
             筛选
           </div>
-          <div style={{ width:32, height:32, borderRadius:16, background:`linear-gradient(135deg, ${COLORS.primary}, ${COLORS.primaryDark})`, display:'flex', alignItems:'center', justifyContent:'center', cursor:'pointer' }}>
+          <div onClick={() => onAddNew && onAddNew()} style={{ width:32, height:32, borderRadius:16, background:`linear-gradient(135deg, ${COLORS.primary}, ${COLORS.primaryDark})`, display:'flex', alignItems:'center', justifyContent:'center', cursor:'pointer' }}>
             {IC.plus('#fff', 18)}
           </div>
         </div>

@@ -201,6 +201,28 @@ function ChibiAvatar({ hairStyle = 0, hasGlasses = false, skinIdx = 0, outfitIdx
 /* ─── Outfit Card ─── */
 function OutfitCard({ outfit, onTap, small = false }) {
   const [liked, setLiked] = React.useState(outfit.liked);
+
+  if (outfit.realPhotoUrl && outfit.pixelPhotoUrl && !small) {
+    return (
+      <div onClick={onTap} style={{ cursor: 'pointer', flex: '0 0 auto' }}>
+        <div style={{ borderRadius: 14, overflow: 'hidden', border: '1px solid #F0ECF5', aspectRatio: '1/2', display: 'flex', flexDirection: 'column', position: 'relative' }}>
+          <div onClick={(e) => { e.stopPropagation(); setLiked(!liked); }} style={{ position: 'absolute', top: 8, right: 8, cursor: 'pointer', zIndex: 2 }}>
+            {liked ? IC.heartFill(COLORS.heart, 16) : IC.heart('#ccc', 16)}
+          </div>
+          <div style={{ flex: 1, position: 'relative', overflow: 'hidden' }}>
+            <img src={outfit.realPhotoUrl} style={{ width: '100%', height: '100%', objectFit: 'cover' }} alt="" />
+            <div style={{ position: 'absolute', top: 4, left: 4, background: 'rgba(0,0,0,0.45)', borderRadius: 6, padding: '2px 7px', fontSize: 9, color: '#fff', fontFamily: FONT }}>真实穿搭</div>
+          </div>
+          <div style={{ flex: 1, position: 'relative', overflow: 'hidden', background: 'linear-gradient(180deg,#F3EEFF,#FFF5F9)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+            <img src={outfit.pixelPhotoUrl} style={{ width: '90%', height: '90%', objectFit: 'contain', imageRendering: 'pixelated' }} alt="" />
+            <div style={{ position: 'absolute', top: 4, left: 4, background: 'rgba(139,92,246,0.55)', borderRadius: 6, padding: '2px 7px', fontSize: 9, color: '#fff', fontFamily: FONT }}>像素风格</div>
+          </div>
+        </div>
+        <div style={{ marginTop: 6, fontSize: 12, color: COLORS.textMuted, textAlign: 'center', fontFamily: FONT }}>{outfit.date}</div>
+      </div>
+    );
+  }
+
   const sz = small ? 100 : 140;
   return (
     <div onClick={onTap} style={{ cursor: 'pointer', flex: '0 0 auto' }}>
@@ -236,7 +258,7 @@ function Sparkles({ count = 5, style = {} }) {
 
 /* ─── Mock Data ─── */
 const MOCK_OUTFITS = [
-{ id: 1, name: '甜美粉色系', date: '05-20', liked: true, outfit: 0, hair: 0, skin: 0, source: '抖音视频', creator: '@穿搭灵感库', likes: '2.4w' },
+{ id: 1, name: '甜美粉色系', date: '05-20', liked: true, outfit: 0, hair: 0, skin: 0, source: '抖音视频', creator: '@穿搭灵感库', likes: '2.4w', realPhotoUrl: 'images/outfit-real-pink.png', pixelPhotoUrl: 'images/outfit-pixel-pink.png' },
 { id: 2, name: '休闲牛仔风', date: '05-20', liked: true, outfit: 2, hair: 0, skin: 0, source: '小红书', creator: '@日常穿搭分享', likes: '1.8w' },
 { id: 3, name: '清新学院风', date: '05-20', liked: false, outfit: 1, hair: 1, skin: 0, source: '抖音视频', creator: '@校园风穿搭', likes: '3.1w' },
 { id: 4, name: '通勤简约风', date: '05-20', liked: true, outfit: 3, hair: 0, skin: 1, source: '小红书', creator: '@职场穿搭记', likes: '9.5k' },
