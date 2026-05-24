@@ -3,13 +3,23 @@
 /* ─── Outfit Detail Screen ─── */
 function DetailScreen({ outfit, onBack, onTabChange }) {
   const [liked, setLiked] = React.useState(outfit?.liked || false);
+  const [bookmarked, setBookmarked] = React.useState(false);
+  const toast = useToast();
   if (!outfit) return null;
 
   const sideActions = [
-  { icon: () => liked ? IC.heartFill(COLORS.heart, 20) : IC.heart('#fff', 20), action: () => setLiked(!liked), label: '喜欢' },
-  { icon: () => IC.share('#fff', 20), action: () => {}, label: '分享' },
-  { icon: () => IC.bookmark('#fff', 20), action: () => {}, label: '收藏' },
-  { icon: () => IC.copy('#fff', 20), action: () => {}, label: '复制' }];
+  { icon: () => liked ? IC.heartFill(COLORS.heart, 20) : IC.heart('#fff', 20),
+    action: () => { setLiked(!liked); toast.show(liked ? '已取消喜欢' : '已添加到喜欢', liked ? '🤍' : '❤️'); },
+    label: '喜欢' },
+  { icon: () => IC.share('#fff', 20),
+    action: () => { toast.show('链接已复制，快去分享吧~', '🔗'); },
+    label: '分享' },
+  { icon: () => IC.bookmark(bookmarked ? COLORS.primary : '#fff', 20),
+    action: () => { setBookmarked(!bookmarked); toast.show(bookmarked ? '已取消收藏' : '已加入收藏夹', bookmarked ? '📖' : '⭐'); },
+    label: '收藏' },
+  { icon: () => IC.copy('#fff', 20),
+    action: () => { toast.show('穿搭信息已复制', '📋'); },
+    label: '复制' }];
 
 
   return (
@@ -30,7 +40,7 @@ function DetailScreen({ outfit, onBack, onTabChange }) {
             {/* Side action buttons */}
             <div style={{ position: 'absolute', left: 6, top: '50%', transform: 'translateY(-50%)', display: 'flex', flexDirection: 'column', gap: 6 }}>
               {sideActions.map((a, i) =>
-              <div key={i} onClick={a.action} style={{ width: 28, height: 28, borderRadius: 14, background: 'rgba(0,0,0,0.2)', backdropFilter: 'blur(8px)', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer' }}>
+              <div key={i} onClick={a.action} style={{ width: 28, height: 28, borderRadius: 14, background: 'rgba(0,0,0,0.2)', backdropFilter: 'blur(8px)', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', transition: 'transform 0.15s', active: { transform: 'scale(0.9)' } }}>
                   {a.icon()}
                 </div>
               )}
@@ -75,7 +85,7 @@ function DetailScreen({ outfit, onBack, onTabChange }) {
           <div style={{ fontWeight: 700, fontSize: 15, color: COLORS.dark, marginBottom: 12 }}>相关商品 <span style={{ color: COLORS.textMuted, fontWeight: 400 }}>({MOCK_PRODUCTS.length})</span></div>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 10 }}>
             {MOCK_PRODUCTS.map((p) =>
-            <div key={p.id} style={{ cursor: 'pointer' }}>
+            <div key={p.id} style={{ cursor: 'pointer' }} onClick={() => toast.show('即将跳转到商品详情', '🛍️')}>
                 <div style={{ aspectRatio: '1', borderRadius: 12, background: 'linear-gradient(135deg,#F3EEFF,#FFF5F9)', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: 6, overflow: 'hidden' }}>
                   <img src={OUTFIT_CHAR_MAP[p.id % OUTFIT_CHAR_MAP.length]} alt={p.name} style={{ height: 40, maxWidth: '80%', objectFit: 'contain' }} />
                 </div>
@@ -89,11 +99,15 @@ function DetailScreen({ outfit, onBack, onTabChange }) {
 
       {/* Bottom action bar */}
       <div style={{ display: 'flex', gap: 12, padding: '12px 20px 36px', background: COLORS.white, borderTop: `1px solid ${COLORS.border}`, flexShrink: 0 }}>
-        <AppButton variant="outline" onClick={() => {}} style={{ flex: 1 }}>
+        <AppButton variant="outline" onClick={() => { setBookmarked(true); toast.show('已加入收藏夹', '⭐'); }} style={{ flex: 1 }}>
           {IC.bookmark(COLORS.textSec, 16)} 加入收藏夹
         </AppButton>
-        <AppButton variant="pink" onClick={() => {}} style={{ flex: 1.2 }}>查看同款</AppButton>
+        <AppButton variant="pink" onClick={() => toast.show('正在搜索同款商品...', '🔍')} style={{ flex: 1.2 }}>查看同款</AppButton>
       </div>
+
+      {/* Toast animation */}
+      <style>{`@keyframes toastIn{0%{opacity:0;transform:translate(-50%,-50%) scale(0.8)}100%{opacity:1;transform:translate(-50%,-50%) scale(1)}}`}</style>
+      <toast.ToastUI />
     </div>);
 
 }
@@ -101,6 +115,15 @@ function DetailScreen({ outfit, onBack, onTabChange }) {
 /* ─── Collections Screen ─── */
 function CollectionsScreen({ onBack, onOutfitTap, onTabChange }) {
   const [selectedCol, setSelectedCol] = React.useState(null);
+
+  // Get outfits for the selected collection using the mapping
+  const getCollectionOutfits = (colId) => {
+    const outfitIds = COLLECTION_OUTFIT_MAP[colId] || [];
+    return outfitIds.map(id => MOCK_OUTFITS.find(o => o.id === id)).filter(Boolean);
+  };
+
+  const selectedOutfits = selectedCol ? getCollectionOutfits(selectedCol) : [];
+  const selectedCollection = MOCK_COLLECTIONS.find(c => c.id === selectedCol);
 
   return (
     <div style={{ height: '100%', display: 'flex', flexDirection: 'column', background: COLORS.page, fontFamily: FONT }}>
@@ -126,31 +149,37 @@ function CollectionsScreen({ onBack, onOutfitTap, onTabChange }) {
                   ? <img src={col.folderImage} alt={col.name} style={{ width: 52, height: 52, objectFit: 'contain' }} />
                   : <span style={{ fontSize: 28 }}>{col.emoji}</span>
                 }
-                <div style={{ position: 'absolute', bottom: 4, right: 4, background: 'rgba(255,255,255,0.7)', borderRadius: 10, padding: '2px 6px', fontSize: 10, color: COLORS.textSec, fontWeight: 500 }}>{col.count}套</div>
+                <div style={{ position: 'absolute', bottom: 4, right: 4, background: 'rgba(255,255,255,0.7)', borderRadius: 10, padding: '2px 6px', fontSize: 10, color: COLORS.textSec, fontWeight: 500 }}>{(COLLECTION_OUTFIT_MAP[col.id] || []).length}套</div>
               </div>
               <div style={{ textAlign: 'center', marginTop: 6 }}>
                 <div style={{ fontSize: 12, color: COLORS.dark, fontWeight: 500 }}>{col.name}</div>
-                <div style={{ fontSize: 11, color: COLORS.textMuted }}>{col.count}套</div>
+                <div style={{ fontSize: 11, color: COLORS.textMuted }}>{(COLLECTION_OUTFIT_MAP[col.id] || []).length}套</div>
               </div>
             </div>
           )}
         </div>
 
         {/* Collection outfits */}
-        {selectedCol &&
+        {selectedCol && selectedCollection &&
         <div>
             <div style={{ fontWeight: 700, fontSize: 15, color: COLORS.dark, marginBottom: 12 }}>
-              收藏夹内穿搭 <span style={{ color: COLORS.textMuted, fontWeight: 400 }}>({MOCK_COLLECTIONS.find((c) => c.id === selectedCol)?.count || 0})</span>
+              {selectedCollection.name}收藏 <span style={{ color: COLORS.textMuted, fontWeight: 400 }}>({selectedOutfits.length})</span>
             </div>
+            {selectedOutfits.length > 0 ?
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 10, paddingBottom: 20 }}>
-              {MOCK_OUTFITS.slice(0, 4).map((o) =>
-            <OutfitCard key={o.id} outfit={o} small onTap={() => onOutfitTap && onOutfitTap(o)} />
-            )}
-              {/* Add more placeholder */}
-              <div style={{ aspectRatio: '1', borderRadius: 14, background: COLORS.white, border: `2px dashed ${COLORS.border}`, display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer' }}>
-                {IC.plus(COLORS.textMuted, 24)}
+                {selectedOutfits.map((o) =>
+              <OutfitCard key={o.id} outfit={o} small onTap={() => onOutfitTap && onOutfitTap(o)} />
+              )}
+                {/* Add more placeholder */}
+                <div onClick={() => {}} style={{ aspectRatio: '3/4', borderRadius: 14, background: COLORS.white, border: `2px dashed ${COLORS.border}`, display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer' }}>
+                  {IC.plus(COLORS.textMuted, 24)}
+                </div>
               </div>
-            </div>
+            :
+            <div style={{ textAlign: 'center', padding: '40px 0', color: COLORS.textMuted, fontSize: 13 }}>
+                这个收藏夹还没有穿搭哦~
+              </div>
+            }
           </div>
         }
       </div>

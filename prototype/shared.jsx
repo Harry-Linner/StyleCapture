@@ -50,6 +50,20 @@ const ASSETS = {
     ai: 'https://pro.filesystem.site/cdn/20260524/442506f78b284dba95dce61481b09f74.png',
     user: 'assets/avatars/avatar_user_default.png',
   },
+  hairstyles: {
+    heads: [
+      'assets/hairstyles/hair_0_head.png',  // 长卷发
+      'assets/hairstyles/hair_1_head.png',  // 丸子头
+      'assets/hairstyles/hair_2_head.png',  // 侧马尾
+      'assets/hairstyles/hair_3_head.png',  // 鸭舌帽
+    ],
+    bodies: [
+      'assets/hairstyles/hair_0_body.png',
+      'assets/hairstyles/hair_1_body.png',
+      'assets/hairstyles/hair_2_body.png',
+      'assets/hairstyles/hair_3_body.png',
+    ],
+  },
 };
 
 // Map outfitIdx → character PNG
@@ -277,6 +291,38 @@ function Sparkles({ count = 5, style = {} }) {
 
 }
 
+/* ─── Toast Notification ─── */
+function useToast() {
+  const [toast, setToast] = React.useState(null);
+  const show = (message, icon) => {
+    setToast({ message, icon, id: Date.now() });
+    setTimeout(() => setToast(null), 1800);
+  };
+  const ToastUI = () => toast ? (
+    <div key={toast.id} style={{
+      position: 'fixed', top: '45%', left: '50%', transform: 'translate(-50%, -50%)',
+      background: 'rgba(30,27,46,0.85)', backdropFilter: 'blur(8px)',
+      color: '#fff', padding: '14px 28px', borderRadius: 16, fontSize: 14, fontWeight: 500,
+      fontFamily: FONT, display: 'flex', alignItems: 'center', gap: 8,
+      zIndex: 9999, animation: 'toastIn 0.3s ease-out',
+      boxShadow: '0 4px 20px rgba(0,0,0,0.15)',
+    }}>
+      {toast.icon && <span style={{ fontSize: 18 }}>{toast.icon}</span>}
+      {toast.message}
+    </div>
+  ) : null;
+  return { show, ToastUI };
+}
+
+/* ─── Collection → Outfit Mapping ─── */
+const COLLECTION_OUTFIT_MAP = {
+  1: [5, 1, 6],        // 特殊场合: 温柔甜酷风, 甜美粉色系, 日系森女风
+  2: [1, 6, 3, 7],     // 约会: 甜美粉色系, 日系森女风, 清新学院风, 法式优雅
+  3: [4, 8, 2],        // 通勤: 通勤简约风, 街头潮流, 休闲牛仔风
+  4: [2, 3, 7],        // 旅行: 休闲牛仔风, 清新学院风, 法式优雅
+  5: [5, 8],           // 毕业季: 温柔甜酷风, 街头潮流
+};
+
 /* ─── Mock Data ─── */
 const MOCK_OUTFITS = [
 { id: 1, name: '甜美粉色系', date: '05-20', liked: true, outfit: 0, hair: 0, skin: 0, source: '抖音视频', creator: '@穿搭灵感库', likes: '2.4w' },
@@ -290,11 +336,11 @@ const MOCK_OUTFITS = [
 
 
 const MOCK_COLLECTIONS = [
-{ id: 1, name: '特殊场合', count: 12, emoji: '✨', color: '#FBCFE8', folderImage: ASSETS.folders.special },
-{ id: 2, name: '约会', count: 18, emoji: '💕', color: '#FDE7F3', folderImage: ASSETS.folders.date },
-{ id: 3, name: '通勤', count: 16, emoji: '💼', color: '#E0D4FC', folderImage: ASSETS.folders.commute },
-{ id: 4, name: '旅行', count: 14, emoji: '🧳', color: '#DBEAFE', folderImage: ASSETS.folders.travel },
-{ id: 5, name: '毕业季', count: 10, emoji: '🎓', color: '#D1FAE5', folderImage: ASSETS.folders.graduation }];
+{ id: 1, name: '特殊场合', count: 3, emoji: '✨', color: '#FBCFE8', folderImage: ASSETS.folders.special },
+{ id: 2, name: '约会', count: 4, emoji: '💕', color: '#FDE7F3', folderImage: ASSETS.folders.date },
+{ id: 3, name: '通勤', count: 3, emoji: '💼', color: '#E0D4FC', folderImage: ASSETS.folders.commute },
+{ id: 4, name: '旅行', count: 3, emoji: '🧳', color: '#DBEAFE', folderImage: ASSETS.folders.travel },
+{ id: 5, name: '毕业季', count: 2, emoji: '🎓', color: '#D1FAE5', folderImage: ASSETS.folders.graduation }];
 
 
 const MOCK_PRODUCTS = [
@@ -306,6 +352,6 @@ const MOCK_PRODUCTS = [
 
 Object.assign(window, {
   COLORS, FONT, ASSETS, OUTFIT_CHAR_MAP, IC, AppStatusBar, NavHeader, TabBar,
-  AppButton, ChibiAvatar, OutfitCard, Sparkles,
+  AppButton, ChibiAvatar, OutfitCard, Sparkles, useToast, COLLECTION_OUTFIT_MAP,
   MOCK_OUTFITS, MOCK_COLLECTIONS, MOCK_PRODUCTS
 });
