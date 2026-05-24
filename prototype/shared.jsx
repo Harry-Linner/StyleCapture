@@ -259,15 +259,31 @@ function OutfitCard({ outfit, onTap, small = false }) {
   const tags = getOutfitTags(outfit);
   // small: 收藏夹3列 ~80px高; normal: 衣橱2列 ~140px高
   const imgH = small ? 70 : 130;
+  const realPhotoUrl = String(outfit?.originalImageUrl || '').trim();
+  // 文件夹中同时展示真人穿搭图与像素风格图
+  const showDual = !small && Boolean(realPhotoUrl);
   return (
     <div onClick={onTap} style={{ cursor: 'pointer', flex: '0 0 auto' }}>
-      <div style={{ position: 'relative', borderRadius: 14, overflow: 'hidden', background: 'linear-gradient(180deg,#FFFFFF 0%,#FDFAFE 100%)', border: '1px solid #F0ECF5', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: small ? '6px' : '10px 6px 6px', aspectRatio: small ? '3/4' : '3/5' }}>
-        <OutfitImage outfit={outfit} alt={outfit?.name} style={{ height: imgH, maxWidth: '95%', objectFit: 'contain' }} />
-        <div onClick={(e) => { e.stopPropagation(); setLiked(!liked); }} style={{ position: 'absolute', top: 6, right: 6, cursor: 'pointer' }}>
+      <div style={{ position: 'relative', borderRadius: 14, overflow: 'hidden', background: 'linear-gradient(180deg,#FFFFFF 0%,#FDFAFE 100%)', border: '1px solid #F0ECF5', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: showDual ? 0 : (small ? '6px' : '10px 6px 6px'), aspectRatio: small ? '3/4' : '3/5' }}>
+        {showDual ? (
+          <div style={{ position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column' }}>
+            <div style={{ flex: 1, position: 'relative', overflow: 'hidden' }}>
+              <img src={realPhotoUrl} alt={`${outfit?.name || '穿搭'} 真人图`} style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
+              <span style={{ position: 'absolute', left: 6, bottom: 6, fontSize: 9, fontWeight: 700, color: '#fff', background: 'rgba(31,27,46,0.55)', borderRadius: 6, padding: '1px 6px' }}>真人</span>
+            </div>
+            <div style={{ flex: 1, position: 'relative', display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'linear-gradient(180deg,#F6F1FF 0%,#FFF5FA 100%)', borderTop: '1px solid #F0ECF5' }}>
+              <OutfitImage outfit={outfit} alt={`${outfit?.name || '穿搭'} 像素图`} style={{ height: '88%', maxWidth: '88%', objectFit: 'contain' }} />
+              <span style={{ position: 'absolute', left: 6, bottom: 6, fontSize: 9, fontWeight: 700, color: COLORS.primaryDark, background: 'rgba(255,255,255,0.82)', borderRadius: 6, padding: '1px 6px' }}>像素</span>
+            </div>
+          </div>
+        ) : (
+          <OutfitImage outfit={outfit} alt={outfit?.name} style={{ height: imgH, maxWidth: '95%', objectFit: 'contain' }} />
+        )}
+        <div onClick={(e) => { e.stopPropagation(); setLiked(!liked); }} style={{ position: 'absolute', top: 6, right: 6, cursor: 'pointer', zIndex: 2 }}>
           {liked ? IC.heartFill(COLORS.heart, 14) : IC.heart('#ccc', 14)}
         </div>
         {!small && outfit?.pixelAvatarUrl && (
-          <div style={{ position: 'absolute', left: 6, top: 6, borderRadius: 999, padding: '2px 6px', background: COLORS.primaryBgDeep, color: COLORS.primaryDark, fontSize: 9, fontWeight: 700 }}>
+          <div style={{ position: 'absolute', left: 6, top: 6, borderRadius: 999, padding: '2px 6px', background: COLORS.primaryBgDeep, color: COLORS.primaryDark, fontSize: 9, fontWeight: 700, zIndex: 2 }}>
             已生成
           </div>
         )}

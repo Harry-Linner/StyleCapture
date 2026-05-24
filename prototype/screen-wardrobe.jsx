@@ -1,8 +1,10 @@
 // screen-wardrobe.jsx — Wardrobe screen showing full outfits (套装)
 
-function WardrobeScreen({ onOutfitTap, onTabChange, onUploadEntry, avatarConfig={} }) {
+function WardrobeScreen({ onOutfitTap, onTabChange, onUploadEntry, onCameraEntry, avatarConfig={} }) {
   const [activeCategory, setActiveCategory] = React.useState('all');
+  const [likedOnly, setLikedOnly] = React.useState(false);
   const { outfits, collections } = useAppStateSnapshot();
+  const openCamera = onCameraEntry || onUploadEntry;
 
   const categories = [
     { id: 'all', label: '全部' },
@@ -18,7 +20,9 @@ function WardrobeScreen({ onOutfitTap, onTabChange, onUploadEntry, avatarConfig=
     [outfits]
   );
 
-  const filtered = activeCategory === 'all' ? outfitSets : outfitSets.filter(i => i.category === activeCategory);
+  const filtered = outfitSets
+    .filter(i => activeCategory === 'all' ? true : i.category === activeCategory)
+    .filter(i => likedOnly ? i.liked : true);
 
   return (
     <div style={{ height:'100%', display:'flex', flexDirection:'column', background:COLORS.page, fontFamily:FONT }}>
@@ -27,24 +31,46 @@ function WardrobeScreen({ onOutfitTap, onTabChange, onUploadEntry, avatarConfig=
       {/* Header */}
       <div style={{ display:'flex', alignItems:'center', justifyContent:'space-between', padding:'6px 20px 8px' }}>
         <span style={{ fontWeight:700, fontSize:18, color:COLORS.dark }}>我的衣橱</span>
-        <button
-          onClick={onUploadEntry}
-          style={{
-            border: `1px solid ${COLORS.primaryLight}`,
-            background: COLORS.white,
-            color: COLORS.primaryDark,
-            borderRadius: 999,
-            padding: '7px 13px',
-            fontFamily: FONT,
-            fontSize: 13,
-            fontWeight: 700,
-            lineHeight: 1,
-            boxShadow: '0 4px 12px rgba(124,58,237,0.10)',
-            cursor: 'pointer'
-          }}
-        >
-          上传入口
-        </button>
+        <div style={{ display:'flex', alignItems:'center', gap:10 }}>
+          <button
+            onClick={() => setLikedOnly(v => !v)}
+            style={{
+              display:'flex', alignItems:'center', gap:5,
+              border: `1px solid ${likedOnly ? COLORS.primary : COLORS.border}`,
+              background: likedOnly ? COLORS.primaryBgDeep : COLORS.white,
+              color: likedOnly ? COLORS.primaryDark : COLORS.textSec,
+              borderRadius: 999,
+              padding: '7px 13px',
+              fontFamily: FONT,
+              fontSize: 13,
+              fontWeight: 600,
+              lineHeight: 1,
+              boxShadow: '0 4px 12px rgba(124,58,237,0.06)',
+              cursor: 'pointer'
+            }}
+          >
+            {IC.filter(likedOnly ? COLORS.primaryDark : COLORS.textSec, 15)}
+            筛选
+          </button>
+          <button
+            onClick={openCamera}
+            aria-label="拍照识万物"
+            style={{
+              width: 40,
+              height: 40,
+              borderRadius: '50%',
+              border: 'none',
+              background: 'linear-gradient(135deg,#8B5CF6,#7C3AED)',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              boxShadow: '0 6px 16px rgba(124,58,237,0.32)',
+              cursor: 'pointer'
+            }}
+          >
+            {IC.plus(COLORS.white, 24)}
+          </button>
+        </div>
       </div>
 
       {/* Category pills */}
@@ -83,11 +109,11 @@ function WardrobeScreen({ onOutfitTap, onTabChange, onUploadEntry, avatarConfig=
             <OutfitCard key={o.id} outfit={o} onTap={() => onOutfitTap && onOutfitTap(o)} />
           ))}
 
-          {/* Add new outfit */}
-          <div onClick={onUploadEntry} style={{ cursor:'pointer' }}>
+          {/* Add new outfit via 拍照识万物 */}
+          <div onClick={openCamera} style={{ cursor:'pointer' }}>
             <div style={{ aspectRatio:'3/5', borderRadius:14, background:COLORS.white, border:`2px dashed ${COLORS.border}`, display:'flex', flexDirection:'column', alignItems:'center', justifyContent:'center', gap:6 }}>
               {IC.plus(COLORS.textMuted, 28)}
-              <span style={{ fontSize:11, color:COLORS.textMuted }}>添加套装</span>
+              <span style={{ fontSize:11, color:COLORS.textMuted }}>拍照识万物</span>
             </div>
           </div>
         </div>

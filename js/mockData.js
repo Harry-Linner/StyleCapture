@@ -7,7 +7,7 @@
         id: '1',
         name: '甜美粉色系',
         clothingTags: ['甜美', '粉色', '约会'],
-        originalImageUrl: '',
+        originalImageUrl: 'assets/photos/photo_sweet_pink.png',
         pixelAvatarUrl: null,
         buyLink: 'https://s.taobao.com/search?q=%E7%94%9C%E7%BE%8E%E7%B2%89%E8%89%B2%E7%A9%BF%E6%90%AD',
         isGenerated: false,
