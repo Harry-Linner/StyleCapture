@@ -23,18 +23,8 @@ function WelcomeScreen({ onStart }) {
         </div>
 
         {/* Character illustration area */}
-        <div style={{ position: 'relative', width: 220, height: 260, display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '8px 0 24px' }}>
-          {/* Mirror/closet background */}
-          <div style={{ position: 'absolute', right: -10, top: 10, width: 90, height: 160, borderRadius: 16, background: 'linear-gradient(135deg,#E0E7FF,#C7D2FE)', opacity: 0.5, transform: 'rotate(5deg)' }}></div>
-          <div style={{ position: 'absolute', right: 0, top: 15, width: 80, height: 150, borderRadius: 14, background: 'linear-gradient(180deg,#EEF2FF,#E0E7FF)', opacity: 0.4, transform: 'rotate(5deg)' }}></div>
-          <ChibiAvatar size={180} hairStyle={0} hasGlasses={false} outfitIdx={0} skinIdx={0} showFull={true} />
-          {/* Small decorative items */}
-          <div style={{ position: 'absolute', top: 5, left: 10 }}>
-            <svg width="30" height="30" viewBox="0 0 30 30"><path d="M15 0L17.5 12.5L30 15L17.5 17.5L15 30L12.5 17.5L0 15L12.5 12.5Z" fill="#C4B5FD" opacity="0.6" /></svg>
-          </div>
-          <div style={{ position: 'absolute', bottom: 20, right: 15 }}>
-            <svg width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8" fill="#FBCFE8" opacity="0.5" /></svg>
-          </div>
+        <div style={{ position: 'relative', width: 260, height: 280, display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '8px 0 24px' }}>
+          <img src={ASSETS.cover} alt="穿搭小镇" style={{ width: '100%', height: '100%', objectFit: 'contain', borderRadius: 20 }} />
         </div>
       </div>
 

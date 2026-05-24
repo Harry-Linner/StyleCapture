@@ -103,8 +103,8 @@ function ProfileScreen({ onBack, onTabChange, avatarConfig={}, onEditAvatar }) {
         {/* Profile card */}
         <div style={{ margin:'8px 16px 16px', borderRadius:20, background:'linear-gradient(135deg,#F3EEFF,#FFF0F5)', padding:'24px', display:'flex', alignItems:'center', gap:16, position:'relative', overflow:'hidden' }}>
           <Sparkles count={3} />
-          <div style={{ width:64, height:64, borderRadius:32, background:COLORS.white, display:'flex', alignItems:'center', justifyContent:'center', boxShadow:'0 2px 12px rgba(0,0,0,0.08)' }}>
-            <ChibiAvatar size={52} hairStyle={avatarConfig.hair||0} hasGlasses={avatarConfig.glasses||false} skinIdx={avatarConfig.skin||0} showFull={false} />
+          <div style={{ width:64, height:64, borderRadius:32, overflow:'hidden', boxShadow:'0 2px 12px rgba(139,92,246,0.15)' }}>
+            <img src={ASSETS.avatars.user} alt="avatar" style={{ width:'100%', height:'100%', objectFit:'cover' }} />
           </div>
           <div style={{ position:'relative' }}>
             <div style={{ fontWeight:700, fontSize:18, color:COLORS.dark }}>小甜甜</div>

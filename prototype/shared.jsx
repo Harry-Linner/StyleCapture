@@ -23,6 +23,44 @@ const COLORS = {
 
 const FONT = '"PingFang SC","Noto Sans SC",-apple-system,"Helvetica Neue",sans-serif';
 
+/* ─── Pixel Art Asset Paths ─── */
+const ASSETS = {
+  characters: {
+    default: 'assets/characters/char_default.png',
+    pink_date: 'assets/characters/char_pink_date.png',
+    office: 'assets/characters/char_office.png',
+    travel: 'assets/characters/char_travel.png',
+    graduation: 'assets/characters/char_graduation.png',
+  },
+  cover: 'assets/cover/cover_main.png',
+  nav: {
+    home: 'assets/icons/nav/icon_home.png',
+    wardrobe: 'assets/icons/nav/icon_wardrobe.png',
+    ai: 'assets/icons/nav/icon_ai_friend.png',
+    profile: 'assets/icons/nav/icon_profile.png',
+  },
+  folders: {
+    special: 'assets/icons/folders/folder_special_event.png',
+    date: 'assets/icons/folders/folder_date.png',
+    commute: 'https://pro.filesystem.site/cdn/20260524/0eed2f819dd34e93adb078634c9fb157.png',
+    travel: 'assets/icons/folders/folder_travel.png',
+    graduation: 'assets/icons/folders/folder_graduation.png',
+  },
+  avatars: {
+    ai: 'https://pro.filesystem.site/cdn/20260524/442506f78b284dba95dce61481b09f74.png',
+    user: 'assets/avatars/avatar_user_default.png',
+  },
+};
+
+// Map outfitIdx → character PNG
+const OUTFIT_CHAR_MAP = [
+  ASSETS.characters.pink_date,    // 0: sweet / date outfits
+  ASSETS.characters.travel,       // 1: youthful / casual
+  ASSETS.characters.default,      // 2: denim / basic
+  ASSETS.characters.office,       // 3: work / formal
+  ASSETS.characters.graduation,   // 4: special occasion
+];
+
 /* ─── SVG Icons ─── */
 const IC = {
   back: (c = '#1F2937', s = 20) => <svg width={s} height={s} viewBox="0 0 24 24" fill="none"><path d="M15 19l-7-7 7-7" stroke={c} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>,
@@ -77,29 +115,32 @@ function NavHeader({ title, onBack, rightLabel, onRight, rightIcon, transparent 
 /* ─── Bottom Tab Bar ─── */
 function TabBar({ active = 'home', onChange }) {
   const tabs = [
-  { id: 'home', label: '首页', icon: IC.home },
-  { id: 'wardrobe', label: '衣橱', icon: IC.wardrobe },
-  { id: 'collections', label: '收藏夹', icon: IC.bookmark },
-  { id: 'ai', label: 'AI闺蜜', icon: IC.robot },
-  { id: 'profile', label: '我的', icon: IC.user }];
+    { id: 'home', label: '首页', png: ASSETS.nav.home },
+    { id: 'wardrobe', label: '衣橱', png: ASSETS.nav.wardrobe },
+    { id: 'collections', label: '收藏夹', icon: IC.bookmark },
+    { id: 'ai', label: 'AI闺蜜', png: ASSETS.nav.ai },
+    { id: 'profile', label: '我的', png: ASSETS.nav.profile },
+  ];
 
   return (
     <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-around', padding: '8px 8px 28px', background: COLORS.white, borderTop: `1px solid ${COLORS.border}`, fontFamily: FONT, flexShrink: 0 }}>
       {tabs.map((t) => {
         const isActive = active === t.id;
         const c = isActive ? COLORS.primary : COLORS.textMuted;
-        const iconSize = t.id === 'collections' ? 24 : 22;
         return (
           <div key={t.id} onClick={() => onChange && onChange(t.id)} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 3, cursor: 'pointer', padding: '2px 8px', minWidth: 56 }}>
-            <div style={{ width: t.id === 'collections' ? 46 : 22, height: t.id === 'collections' ? 46 : 22, borderRadius: t.id === 'collections' ? 16 : 0, display: 'flex', alignItems: 'center', justifyContent: 'center', background: t.id === 'collections' ? (isActive ? `${COLORS.primary}15` : COLORS.white) : 'transparent', boxShadow: t.id === 'collections' ? '0 1px 4px rgba(0,0,0,0.05)' : 'none' }}>
-              {t.icon(c, iconSize)}
+            <div style={{ width: 28, height: 28, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+              {t.png
+                ? <img src={t.png} alt={t.label} style={{ width: 26, height: 26, objectFit: 'contain', opacity: isActive ? 1 : 0.5, transition: 'opacity 0.2s' }} />
+                : t.icon(c, 22)
+              }
             </div>
             <span style={{ fontSize: 10, color: c, fontWeight: isActive ? 600 : 400 }}>{t.label}</span>
-          </div>);
-
+          </div>
+        );
       })}
-    </div>);
-
+    </div>
+  );
 }
 
 /* ─── App Button ─── */
@@ -201,18 +242,18 @@ function ChibiAvatar({ hairStyle = 0, hasGlasses = false, skinIdx = 0, outfitIdx
 /* ─── Outfit Card ─── */
 function OutfitCard({ outfit, onTap, small = false }) {
   const [liked, setLiked] = React.useState(outfit.liked);
-  const sz = small ? 100 : 140;
+  const charImg = OUTFIT_CHAR_MAP[outfit.outfit % OUTFIT_CHAR_MAP.length];
   return (
     <div onClick={onTap} style={{ cursor: 'pointer', flex: '0 0 auto' }}>
-      <div style={{ position: 'relative', borderRadius: 14, overflow: 'hidden', background: 'linear-gradient(180deg,#FFFFFF 0%,#FDFAFE 100%)', border:'1px solid #F0ECF5', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '8px 4px 4px', aspectRatio: small ? '1' : '1/2' }}>
-        <ChibiAvatar outfitIdx={outfit.outfit} hairStyle={outfit.hair || 0} skinIdx={outfit.skin || 0} size={sz} showFull={true} />
-        <div onClick={(e) => {e.stopPropagation();setLiked(!liked);}} style={{ position: 'absolute', top: 8, right: 8, cursor: 'pointer' }}>
+      <div style={{ position: 'relative', borderRadius: 14, overflow: 'hidden', background: 'linear-gradient(180deg,#FFFFFF 0%,#FDFAFE 100%)', border: '1px solid #F0ECF5', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '8px 4px 4px', aspectRatio: small ? '1' : '3/5' }}>
+        <img src={charImg} alt={outfit.name} style={{ height: '90%', objectFit: 'contain' }} />
+        <div onClick={(e) => { e.stopPropagation(); setLiked(!liked); }} style={{ position: 'absolute', top: 8, right: 8, cursor: 'pointer' }}>
           {liked ? IC.heartFill(COLORS.heart, 16) : IC.heart('#ccc', 16)}
         </div>
       </div>
-      {!small && <div style={{ marginTop: 6, fontSize: 12, color: COLORS.textMuted, textAlign: 'center', fontFamily: FONT }}>{outfit.date}</div>}
-    </div>);
-
+      {!small && <div style={{ marginTop: 6, fontSize: 12, color: COLORS.text, textAlign: 'center', fontFamily: FONT, fontWeight: 500 }}>{outfit.name}</div>}
+    </div>
+  );
 }
 
 /* ─── Sparkle decoration ─── */
@@ -247,11 +288,11 @@ const MOCK_OUTFITS = [
 
 
 const MOCK_COLLECTIONS = [
-{ id: 1, name: '特殊场合', count: 12, emoji: '✨', color: '#FBCFE8' },
-{ id: 2, name: '约会', count: 18, emoji: '💕', color: '#FDE7F3' },
-{ id: 3, name: '通勤', count: 16, emoji: '💼', color: '#E0D4FC' },
-{ id: 4, name: '旅行', count: 14, emoji: '🧳', color: '#DBEAFE' },
-{ id: 5, name: '毕业季', count: 10, emoji: '🎓', color: '#D1FAE5' }];
+{ id: 1, name: '特殊场合', count: 12, emoji: '✨', color: '#FBCFE8', folderImage: ASSETS.folders.special },
+{ id: 2, name: '约会', count: 18, emoji: '💕', color: '#FDE7F3', folderImage: ASSETS.folders.date },
+{ id: 3, name: '通勤', count: 16, emoji: '💼', color: '#E0D4FC', folderImage: ASSETS.folders.commute },
+{ id: 4, name: '旅行', count: 14, emoji: '🧳', color: '#DBEAFE', folderImage: ASSETS.folders.travel },
+{ id: 5, name: '毕业季', count: 10, emoji: '🎓', color: '#D1FAE5', folderImage: ASSETS.folders.graduation }];
 
 
 const MOCK_PRODUCTS = [
@@ -262,6 +303,7 @@ const MOCK_PRODUCTS = [
 
 
 Object.assign(window, {
-  COLORS, FONT, IC, AppStatusBar, NavHeader, TabBar, AppButton, ChibiAvatar,
-  OutfitCard, Sparkles, MOCK_OUTFITS, MOCK_COLLECTIONS, MOCK_PRODUCTS
+  COLORS, FONT, ASSETS, OUTFIT_CHAR_MAP, IC, AppStatusBar, NavHeader, TabBar,
+  AppButton, ChibiAvatar, OutfitCard, Sparkles,
+  MOCK_OUTFITS, MOCK_COLLECTIONS, MOCK_PRODUCTS
 });

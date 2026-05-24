@@ -22,7 +22,7 @@ function DetailScreen({ outfit, onBack, onTabChange }) {
         <div style={{ margin: '0 16px 16px', display: 'flex', gap: 10 }}>
           {/* Left: avatar animation */}
           <div style={{ flex: 1, position: 'relative', borderRadius: 16, background: 'linear-gradient(180deg,#F3EEFF 0%,#FFF5F9 100%)', padding: '16px 8px', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', minHeight: 240 }}>
-            <ChibiAvatar size={150} hairStyle={outfit.hair || 0} hasGlasses={false} skinIdx={outfit.skin || 0} outfitIdx={outfit.outfit} showFull={true} />
+            <img src={OUTFIT_CHAR_MAP[outfit.outfit % OUTFIT_CHAR_MAP.length]} alt={outfit.name} style={{ height: 160, objectFit: 'contain' }} />
             <div style={{ display: 'flex', gap: 6, marginTop: 8 }}>
               <span style={{ fontSize: 10, background: COLORS.primaryBgDeep, color: COLORS.primary, padding: '2px 8px', borderRadius: 8, fontWeight: 500 }}>甜美系</span>
               <span style={{ fontSize: 10, background: COLORS.accentLight, color: COLORS.heart, padding: '2px 8px', borderRadius: 8, fontWeight: 500 }}>粉色调</span>
@@ -59,8 +59,8 @@ function DetailScreen({ outfit, onBack, onTabChange }) {
           </div>
 
           <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-            <div style={{ width: 32, height: 32, borderRadius: 16, background: 'linear-gradient(135deg,#E0D4FC,#FBCFE8)', display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden' }}>
-              <ChibiAvatar size={28} hairStyle={1} showFull={false} />
+            <div style={{ width: 32, height: 32, borderRadius: 16, overflow: 'hidden' }}>
+              <img src={ASSETS.avatars.user} alt="creator" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
             </div>
             <span style={{ fontSize: 14, color: COLORS.dark, fontWeight: 500 }}>{outfit.creator}</span>
             <div style={{ marginLeft: 'auto', display: 'flex', alignItems: 'center', gap: 3 }}>
@@ -76,8 +76,8 @@ function DetailScreen({ outfit, onBack, onTabChange }) {
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 10 }}>
             {MOCK_PRODUCTS.map((p) =>
             <div key={p.id} style={{ cursor: 'pointer' }}>
-                <div style={{ aspectRatio: '1', borderRadius: 12, background: 'linear-gradient(135deg,#F3EEFF,#FFF5F9)', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: 6 }}>
-                  <ChibiAvatar size={48} outfitIdx={p.id % 5} showFull={false} hairStyle={0} />
+                <div style={{ aspectRatio: '1', borderRadius: 12, background: 'linear-gradient(135deg,#F3EEFF,#FFF5F9)', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: 6, overflow: 'hidden' }}>
+                  <img src={OUTFIT_CHAR_MAP[p.id % OUTFIT_CHAR_MAP.length]} alt={p.name} style={{ height: '80%', objectFit: 'contain' }} />
                 </div>
                 <div style={{ fontSize: 11, color: COLORS.text, lineHeight: 1.3, marginBottom: 2 }}>{p.name}</div>
                 <div style={{ fontSize: 12, color: COLORS.heart, fontWeight: 600 }}>¥{p.price}</div>
@@ -121,12 +121,12 @@ function CollectionsScreen({ onBack, onOutfitTap, onTabChange }) {
           {/* Existing collections */}
           {MOCK_COLLECTIONS.map((col) =>
           <div key={col.id} onClick={() => setSelectedCol(selectedCol === col.id ? null : col.id)} style={{ cursor: 'pointer' }}>
-              <div style={{ aspectRatio: '1', borderRadius: 16, background: `linear-gradient(135deg, ${col.color}, ${col.color}88)`, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 4, position: 'relative', border: selectedCol === col.id ? `2px solid ${COLORS.primary}` : '2px solid transparent', transition: 'border 0.2s' }}>
-                <span style={{ fontSize: 28 }}>{col.emoji}</span>
-                {/* Small outfit preview */}
-                <div style={{ position: 'absolute', bottom: 6, right: 6, width: 28, height: 28, borderRadius: 8, background: 'rgba(255,255,255,0.6)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                  <ChibiAvatar size={22} outfitIdx={col.id % 5} showFull={false} />
-                </div>
+              <div style={{ aspectRatio: '1', borderRadius: 16, background: `linear-gradient(135deg, ${col.color}, ${col.color}88)`, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 4, position: 'relative', border: selectedCol === col.id ? `2px solid ${COLORS.primary}` : '2px solid transparent', transition: 'border 0.2s', overflow: 'hidden' }}>
+                {col.folderImage
+                  ? <img src={col.folderImage} alt={col.name} style={{ width: 52, height: 52, objectFit: 'contain' }} />
+                  : <span style={{ fontSize: 28 }}>{col.emoji}</span>
+                }
+                <div style={{ position: 'absolute', bottom: 4, right: 4, background: 'rgba(255,255,255,0.7)', borderRadius: 10, padding: '2px 6px', fontSize: 10, color: COLORS.textSec, fontWeight: 500 }}>{col.count}套</div>
               </div>
               <div style={{ textAlign: 'center', marginTop: 6 }}>
                 <div style={{ fontSize: 12, color: COLORS.dark, fontWeight: 500 }}>{col.name}</div>

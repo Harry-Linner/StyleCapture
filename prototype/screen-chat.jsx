@@ -50,8 +50,8 @@ function ChatScreen({ onBack, onTabChange }) {
       {/* Header */}
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '6px 16px 10px', background: COLORS.white }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-          <div style={{ width: 32, height: 32, borderRadius: 16, background: 'linear-gradient(135deg,#6366F1,#8B5CF6)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-            {IC.robot('#fff', 18)}
+          <div style={{ width: 32, height: 32, borderRadius: 16, overflow: 'hidden', background: 'linear-gradient(135deg,#6366F1,#8B5CF6)' }}>
+            <img src={ASSETS.avatars.ai} alt="AI闺蜜" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
           </div>
           <span style={{ fontWeight: 700, fontSize: 17, color: COLORS.dark }}>AI闺蜜</span>
         </div>
@@ -64,8 +64,8 @@ function ChatScreen({ onBack, onTabChange }) {
         <div key={msg.id}>
             {msg.from === 'ai' && !msg.type &&
           <div style={{ display: 'flex', gap: 8, marginBottom: 16, alignItems: 'flex-start' }}>
-                <div style={{ width: 28, height: 28, borderRadius: 14, background: 'linear-gradient(135deg,#6366F1,#8B5CF6)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, marginTop: 2 }}>
-                  {IC.robot('#fff', 14)}
+                <div style={{ width: 28, height: 28, borderRadius: 14, overflow: 'hidden', flexShrink: 0, marginTop: 2 }}>
+                  <img src={ASSETS.avatars.ai} alt="AI" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
                 </div>
                 <div style={{ background: COLORS.white, borderRadius: '4px 16px 16px 16px', padding: '12px 16px', maxWidth: '78%', fontSize: 14, color: COLORS.text, lineHeight: 1.6, boxShadow: '0 1px 4px rgba(0,0,0,0.04)', whiteSpace: 'pre-line' }}>
                   {msg.text}
@@ -83,14 +83,14 @@ function ChatScreen({ onBack, onTabChange }) {
 
             {msg.type === 'outfit_compare' &&
           <div style={{ display: 'flex', gap: 8, marginBottom: 16, alignItems: 'flex-start' }}>
-                <div style={{ width: 28, height: 28, borderRadius: 14, background: 'linear-gradient(135deg,#6366F1,#8B5CF6)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, marginTop: 2 }}>
-                  {IC.robot('#fff', 14)}
+                <div style={{ width: 28, height: 28, borderRadius: 14, overflow: 'hidden', flexShrink: 0, marginTop: 2 }}>
+                  <img src={ASSETS.avatars.ai} alt="AI" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
                 </div>
                 <div style={{ display: 'flex', gap: 10 }}>
                   {[{ label: '方案 A', outfit: msg.outfitA }, { label: '方案 B', outfit: msg.outfitB }].map((plan, i) =>
               <div key={i} style={{ borderRadius: 16, background: COLORS.white, padding: 8, boxShadow: '0 2px 8px rgba(0,0,0,0.06)', width: 120 }}>
-                      <div style={{ borderRadius: 12, background: 'linear-gradient(180deg,#F3EEFF,#FFF5F9)', padding: '8px 4px', display: 'flex', justifyContent: 'center' }}>
-                        <ChibiAvatar size={90} outfitIdx={plan.outfit.outfit} hairStyle={plan.outfit.hair || 0} showFull={true} />
+                      <div style={{ borderRadius: 12, background: 'linear-gradient(180deg,#F3EEFF,#FFF5F9)', padding: '8px 4px', display: 'flex', justifyContent: 'center', overflow: 'hidden' }}>
+                        <img src={OUTFIT_CHAR_MAP[plan.outfit.outfit % OUTFIT_CHAR_MAP.length]} alt={plan.label} style={{ height: 90, objectFit: 'contain' }} />
                       </div>
                       <div style={{ textAlign: 'center', marginTop: 6, fontSize: 12, color: COLORS.textSec, fontWeight: 500 }}>{plan.label}</div>
                     </div>
@@ -113,8 +113,8 @@ function ChatScreen({ onBack, onTabChange }) {
 
         {aiThinking &&
         <div style={{ display: 'flex', gap: 8, marginBottom: 16, alignItems: 'flex-start' }}>
-            <div style={{ width: 28, height: 28, borderRadius: 14, background: 'linear-gradient(135deg,#6366F1,#8B5CF6)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
-              {IC.robot('#fff', 14)}
+            <div style={{ width: 28, height: 28, borderRadius: 14, overflow: 'hidden', flexShrink: 0 }}>
+              <img src={ASSETS.avatars.ai} alt="AI" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
             </div>
             <div style={{ background: COLORS.white, borderRadius: '4px 16px 16px 16px', padding: '12px 20px', boxShadow: '0 1px 4px rgba(0,0,0,0.04)' }}>
               <div style={{ display: 'flex', gap: 4 }}>
