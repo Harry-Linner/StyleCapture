@@ -55,13 +55,16 @@ function DetailScreen({ outfit, onBack, onTabChange }) {
           {/* Right: original screenshot */}
           <div style={{ flex: 1, borderRadius: 16, background: '#F9FAFB', border: '1.5px dashed #E5E7EB', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', minHeight: 240, gap: 8, position: 'relative', overflow: 'hidden' }}>
             {outfit.originalImageUrl ? (
-              <img src={outfit.originalImageUrl} alt="原始截图" style={{ width: '100%', height: '100%', minHeight: 240, objectFit: 'cover', display: 'block' }} />
+              <>
+                <img src={outfit.originalImageUrl} alt="真实穿搭图" style={{ width: '100%', height: '100%', minHeight: 240, objectFit: 'cover', display: 'block' }} />
+                <span style={{ position: 'absolute', left: 10, bottom: 10, fontSize: 11, fontWeight: 700, color: '#fff', background: 'rgba(31,27,46,0.55)', borderRadius: 8, padding: '3px 9px' }}>真人穿搭图</span>
+              </>
             ) : (
               <>
                 <div style={{ width: '100%', height: '100%', position: 'absolute', inset: 0, background: 'linear-gradient(180deg,#FFF5F9 0%,#F3EEFF 50%,#EDE9FE 100%)', opacity: 0.4 }}></div>
                 <div style={{ position: 'relative', zIndex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 6 }}>
                   <svg width="40" height="40" viewBox="0 0 24 24" fill="none"><rect x="2" y="4" width="20" height="16" rx="3" stroke={COLORS.textMuted} strokeWidth="1.5"/><circle cx="8.5" cy="10" r="2" stroke={COLORS.textMuted} strokeWidth="1.5"/><path d="M2 16l5-4 3 2 5-5 7 7" stroke={COLORS.textMuted} strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg>
-                  <span style={{ fontSize: 11, color: COLORS.textMuted, textAlign: 'center', lineHeight: 1.4 }}>原始截图</span>
+                  <span style={{ fontSize: 11, color: COLORS.textMuted, textAlign: 'center', lineHeight: 1.4 }}>真实穿搭图</span>
                 </div>
               </>
             )}

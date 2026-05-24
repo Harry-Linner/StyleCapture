@@ -20,6 +20,7 @@ function App() {
     else if (screen === 'collections') navigate('home', 'back');
     else if (screen === 'chat') navigate('home', 'back');
     else if (screen === 'recognizer') navigate('home', 'back');
+    else if (screen === 'camera') navigate('wardrobe', 'back');
     else if (screen === 'profile') navigate('home', 'back');
     else navigate('home', 'back');
   };
@@ -51,11 +52,13 @@ function App() {
       case 'avatar-edit':
         return <AvatarScreen mode="edit" initialConfig={avatarConfig} onBack={() => navigate('profile', 'back')} onComplete={(config) => handleAvatarComplete(config, 'profile')} />;
       case 'wardrobe':
-        return <WardrobeScreen onOutfitTap={handleOutfitTap} onTabChange={handleTabChange} onUploadEntry={() => navigate('recognizer')} avatarConfig={avatarConfig} />;
+        return <WardrobeScreen onOutfitTap={handleOutfitTap} onTabChange={handleTabChange} onUploadEntry={() => navigate('recognizer')} onCameraEntry={() => navigate('camera')} avatarConfig={avatarConfig} />;
       case 'home':
         return <HomeScreen onOutfitTap={handleOutfitTap} onTabChange={handleTabChange} onUploadEntry={() => navigate('recognizer')} avatarConfig={avatarConfig} />;
       case 'recognizer':
         return <RecognizerScreen onBack={goBack} onSaved={() => navigate('home', 'back')} />;
+      case 'camera':
+        return <CameraScreen onBack={goBack} onSaved={() => navigate('wardrobe', 'back')} />;
       case 'detail':
         return <DetailScreen outfit={selectedOutfit} onBack={goBack} onTabChange={handleTabChange} />;
       case 'chat':
