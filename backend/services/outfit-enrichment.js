@@ -93,6 +93,7 @@ function createMockFeatureJson() {
 function buildFeatureText(featureJson) {
   const garments = Array.isArray(featureJson?.garments) ? featureJson.garments.filter((item) => item.visible !== false) : [];
   const summary = String(featureJson?.summary || '').trim();
+  const seenDetails = new Set();
   const details = garments.map((garment) => {
     const descriptor = [
       garment.color,
@@ -107,14 +108,20 @@ function buildFeatureText(featureJson) {
       .join(' ');
 
     return `${PART_LABELS[garment.part] || garment.part}：${descriptor || '信息不足'}`;
+  }).filter((item) => {
+    if (seenDetails.has(item)) {
+      return false;
+    }
+    seenDetails.add(item);
+    return true;
   });
 
   if (summary && details.length > 0) {
-    return `${summary}。${details.join('；')}。`;
+    return `${summary.replace(/[。.!！]+$/g, '')}。${details.join('；')}。`;
   }
 
   if (summary) {
-    return `${summary}。`;
+    return `${summary.replace(/[。.!！]+$/g, '')}。`;
   }
 
   if (details.length > 0) {

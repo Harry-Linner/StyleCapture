@@ -4,7 +4,7 @@
 
   const DEFAULT_TIMEOUT_MS = 12000;
   const DEFAULT_OUTFIT_TIMEOUT_MS = 45000;
-  const DEFAULT_PIXEL_TIMEOUT_MS = 60000;
+  const DEFAULT_PIXEL_TIMEOUT_MS = 120000;
   const DEFAULT_PROXY_BASE_URL = 'http://127.0.0.1:8787';
   const DEFAULT_LLM_API_URL = 'https://api.deepseek.com/chat/completions';
   const REPLICATE_API_URL = 'https://api.replicate.com/v1/predictions';
@@ -282,6 +282,34 @@
       traceId
     });
     return true;
+  }
+
+  async function readPersistedWardrobeItems() {
+    const baseUrl = getBackendBaseUrl();
+    const traceId = createTraceId('wardrobe');
+    const data = await fetchJson(`${baseUrl}/api/wardrobe/items`, {
+      method: 'GET',
+      traceId,
+      timeoutMs: DEFAULT_TIMEOUT_MS
+    });
+    return Array.isArray(data?.data?.outfits) ? data.data.outfits : [];
+  }
+
+  async function persistOutfit(outfit) {
+    const baseUrl = getBackendBaseUrl();
+    const traceId = createTraceId('wardrobe');
+    const data = await fetchJson(`${baseUrl}/api/wardrobe/items`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({
+        outfit
+      }),
+      traceId,
+      timeoutMs: DEFAULT_PIXEL_TIMEOUT_MS
+    });
+    return data?.data || outfit;
   }
 
   function extractAssistantParts(data) {
@@ -733,7 +761,9 @@
     createTraceId,
     getSessionId,
     readDebugLogs,
-    clearDebugLogs
+    clearDebugLogs,
+    readPersistedWardrobeItems,
+    persistOutfit
   };
 
   if (typeof root.addEventListener === 'function') {

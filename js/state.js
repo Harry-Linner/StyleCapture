@@ -261,6 +261,19 @@
     return Array.from(merged.values());
   }
 
+  function getBackendBaseUrl() {
+    const config = root.appConfig || {};
+    if (config.backendBaseUrl || config.proxyBaseUrl) {
+      return config.backendBaseUrl || config.proxyBaseUrl;
+    }
+
+    if (root.location && /^https?:/.test(root.location.origin || '')) {
+      return root.location.origin;
+    }
+
+    return 'http://127.0.0.1:8787';
+  }
+
   const storedState = readStoredState();
   const storedOutfits = Array.isArray(storedState?.outfits) ? storedState.outfits.map(normalizeOutfit) : [];
   const storedCollections = Array.isArray(storedState?.collections)
@@ -449,4 +462,41 @@
     const collection = collections.find((item) => item.id === String(collectionId));
     return cloneCollection(collection);
   };
+
+  root.app.hydratePersistedWardrobe = async function hydratePersistedWardrobe() {
+    if (typeof root.fetch !== 'function') {
+      return false;
+    }
+
+    try {
+      const response = await root.fetch(`${getBackendBaseUrl()}/api/wardrobe/items`);
+      if (!response.ok) {
+        return false;
+      }
+
+      const data = await response.json();
+      const persistedOutfits = Array.isArray(data?.data?.outfits)
+        ? data.data.outfits.map(normalizeOutfit)
+        : [];
+
+      if (persistedOutfits.length === 0) {
+        return false;
+      }
+
+      outfits = mergeOutfits(outfits, persistedOutfits);
+      if (!currentOutfitId && outfits[0]) {
+        currentOutfitId = outfits[0].id;
+      }
+      emitStateChange();
+      return true;
+    } catch {
+      return false;
+    }
+  };
+
+  if (typeof root.setTimeout === 'function') {
+    root.setTimeout(() => {
+      void root.app.hydratePersistedWardrobe();
+    }, 0);
+  }
 })();

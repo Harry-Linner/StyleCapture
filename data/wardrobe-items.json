@@ -1,0 +1,250 @@
+{
+  "updatedAt": "2026-05-24T05:52:35.382Z",
+  "outfits": [
+    {
+      "id": "example-outfit",
+      "name": "高领毛衣 + 皮质短裙",
+      "clothingTags": [
+        "米白",
+        "粗针镂空针织",
+        "针织",
+        "宽松",
+        "高领毛衣",
+        "泡泡袖设计",
+        "落肩剪裁",
+        "高领",
+        "衣身较短",
+        "棕色",
+        "纯色",
+        "仿皮",
+        "修身",
+        "皮质短裙",
+        "不对称下摆",
+        "侧边开衩",
+        "明线装饰",
+        "A字版型",
+        "黑色",
+        "绒面",
+        "贴腿",
+        "过膝靴",
+        "不过膝长度",
+        "无跟或低跟",
+        "拉链侧开"
+      ],
+      "originalImageUrl": "uploads/example-outfit_original_1779601953138_700e9c6a.jpg",
+      "pixelAvatarUrl": "uploads/example-outfit_pixel_1779601954011_595a8c85.png",
+      "buyLink": "https://s.taobao.com/search?q=%E7%B1%B3%E7%99%BD%E8%89%B2%E9%AB%98%E9%A2%86%E6%B3%A1%E6%B3%A1%E8%A2%96%E5%AE%BD%E6%9D%BE%E7%B2%97%E9%92%88%E7%BB%87%E6%AF%9B%E8%A1%A3",
+      "isGenerated": true,
+      "featureText": "米白色高领宽松毛衣搭配棕色不对称设计皮质短裙与黑色过膝靴，整体风格温柔知性又带点酷感。上装：米白 粗针镂空针织 针织 宽松 泡泡袖设计 落肩剪裁 高领 衣身较短 高领毛衣；下装：棕色 纯色 仿皮 修身 不对称下摆 侧边开衩 明线装饰 A字版型 皮质短裙；鞋子：黑色 纯色 绒面 贴腿 不过膝长度 无跟或低跟 拉链侧开 过膝靴。",
+      "featureJson": {
+        "summary": "米白色高领宽松毛衣搭配棕色不对称设计皮质短裙与黑色过膝靴，整体风格温柔知性又带点酷感。",
+        "garments": [
+          {
+            "part": "top",
+            "visible": true,
+            "category": "高领毛衣",
+            "color": "米白",
+            "pattern": "粗针镂空针织",
+            "material": "针织",
+            "fit": "宽松",
+            "details": [
+              "泡泡袖设计",
+              "落肩剪裁",
+              "高领",
+              "衣身较短"
+            ],
+            "searchQuery": "米白色高领泡泡袖宽松粗针织毛衣",
+            "bbox": [
+              72,
+              175,
+              804,
+              567
+            ]
+          },
+          {
+            "part": "bottom",
+            "visible": true,
+            "category": "皮质短裙",
+            "color": "棕色",
+            "pattern": "纯色",
+            "material": "仿皮",
+            "fit": "修身",
+            "details": [
+              "不对称下摆",
+              "侧边开衩",
+              "明线装饰",
+              "A字版型"
+            ],
+            "searchQuery": "棕色不对称开衩仿皮A字短裙 明线装饰",
+            "bbox": [
+              227,
+              470,
+              653,
+              844
+            ]
+          },
+          {
+            "part": "shoes",
+            "visible": true,
+            "category": "过膝靴",
+            "color": "黑色",
+            "pattern": "纯色",
+            "material": "绒面",
+            "fit": "贴腿",
+            "details": [
+              "不过膝长度",
+              "无跟或低跟",
+              "拉链侧开"
+            ],
+            "searchQuery": "黑色绒面不过膝短筒靴 低跟侧拉链",
+            "bbox": [
+              214,
+              864,
+              360,
+              999
+            ]
+          },
+          {
+            "part": "shoes",
+            "visible": true,
+            "category": "过膝靴",
+            "color": "黑色",
+            "pattern": "纯色",
+            "material": "绒面",
+            "fit": "贴腿",
+            "details": [
+              "不过膝长度",
+              "无跟或低跟",
+              "拉链侧开"
+            ],
+            "searchQuery": "黑色绒面不过膝短筒靴 低跟侧拉链",
+            "bbox": [
+              437,
+              867,
+              562,
+              999
+            ]
+          }
+        ]
+      },
+      "productLinks": [
+        {
+          "part": "top",
+          "title": "米白色高领泡泡袖宽松粗针织毛衣 搜索结果",
+          "url": "https://s.taobao.com/search?q=%E7%B1%B3%E7%99%BD%E8%89%B2%E9%AB%98%E9%A2%86%E6%B3%A1%E6%B3%A1%E8%A2%96%E5%AE%BD%E6%9D%BE%E7%B2%97%E9%92%88%E7%BB%87%E6%AF%9B%E8%A1%A3",
+          "picUrl": "",
+          "price": "",
+          "shopTitle": "淘宝搜索",
+          "itemId": "",
+          "score": null,
+          "source": "keyword_search"
+        },
+        {
+          "part": "top",
+          "title": "米白色高领泡泡袖宽松粗针织毛衣 搜索结果",
+          "url": "https://s.1688.com/selloffer/offer_search.htm?keywords=%E7%B1%B3%E7%99%BD%E8%89%B2%E9%AB%98%E9%A2%86%E6%B3%A1%E6%B3%A1%E8%A2%96%E5%AE%BD%E6%9D%BE%E7%B2%97%E9%92%88%E7%BB%87%E6%AF%9B%E8%A1%A3",
+          "picUrl": "",
+          "price": "",
+          "shopTitle": "1688搜索",
+          "itemId": "",
+          "score": null,
+          "source": "keyword_search"
+        },
+        {
+          "part": "top",
+          "title": "米白色高领泡泡袖宽松粗针织毛衣 搜索结果",
+          "url": "https://search.jd.com/Search?keyword=%E7%B1%B3%E7%99%BD%E8%89%B2%E9%AB%98%E9%A2%86%E6%B3%A1%E6%B3%A1%E8%A2%96%E5%AE%BD%E6%9D%BE%E7%B2%97%E9%92%88%E7%BB%87%E6%AF%9B%E8%A1%A3",
+          "picUrl": "",
+          "price": "",
+          "shopTitle": "京东搜索",
+          "itemId": "",
+          "score": null,
+          "source": "keyword_search"
+        },
+        {
+          "part": "bottom",
+          "title": "棕色不对称开衩仿皮A字短裙 明线装饰 搜索结果",
+          "url": "https://s.taobao.com/search?q=%E6%A3%95%E8%89%B2%E4%B8%8D%E5%AF%B9%E7%A7%B0%E5%BC%80%E8%A1%A9%E4%BB%BF%E7%9A%AEA%E5%AD%97%E7%9F%AD%E8%A3%99%20%E6%98%8E%E7%BA%BF%E8%A3%85%E9%A5%B0",
+          "picUrl": "",
+          "price": "",
+          "shopTitle": "淘宝搜索",
+          "itemId": "",
+          "score": null,
+          "source": "keyword_search"
+        },
+        {
+          "part": "bottom",
+          "title": "棕色不对称开衩仿皮A字短裙 明线装饰 搜索结果",
+          "url": "https://s.1688.com/selloffer/offer_search.htm?keywords=%E6%A3%95%E8%89%B2%E4%B8%8D%E5%AF%B9%E7%A7%B0%E5%BC%80%E8%A1%A9%E4%BB%BF%E7%9A%AEA%E5%AD%97%E7%9F%AD%E8%A3%99%20%E6%98%8E%E7%BA%BF%E8%A3%85%E9%A5%B0",
+          "picUrl": "",
+          "price": "",
+          "shopTitle": "1688搜索",
+          "itemId": "",
+          "score": null,
+          "source": "keyword_search"
+        },
+        {
+          "part": "bottom",
+          "title": "棕色不对称开衩仿皮A字短裙 明线装饰 搜索结果",
+          "url": "https://search.jd.com/Search?keyword=%E6%A3%95%E8%89%B2%E4%B8%8D%E5%AF%B9%E7%A7%B0%E5%BC%80%E8%A1%A9%E4%BB%BF%E7%9A%AEA%E5%AD%97%E7%9F%AD%E8%A3%99%20%E6%98%8E%E7%BA%BF%E8%A3%85%E9%A5%B0",
+          "picUrl": "",
+          "price": "",
+          "shopTitle": "京东搜索",
+          "itemId": "",
+          "score": null,
+          "source": "keyword_search"
+        },
+        {
+          "part": "shoes",
+          "title": "黑色绒面不过膝短筒靴 低跟侧拉链 搜索结果",
+          "url": "https://s.taobao.com/search?q=%E9%BB%91%E8%89%B2%E7%BB%92%E9%9D%A2%E4%B8%8D%E8%BF%87%E8%86%9D%E7%9F%AD%E7%AD%92%E9%9D%B4%20%E4%BD%8E%E8%B7%9F%E4%BE%A7%E6%8B%89%E9%93%BE",
+          "picUrl": "",
+          "price": "",
+          "shopTitle": "淘宝搜索",
+          "itemId": "",
+          "score": null,
+          "source": "keyword_search"
+        },
+        {
+          "part": "shoes",
+          "title": "黑色绒面不过膝短筒靴 低跟侧拉链 搜索结果",
+          "url": "https://s.1688.com/selloffer/offer_search.htm?keywords=%E9%BB%91%E8%89%B2%E7%BB%92%E9%9D%A2%E4%B8%8D%E8%BF%87%E8%86%9D%E7%9F%AD%E7%AD%92%E9%9D%B4%20%E4%BD%8E%E8%B7%9F%E4%BE%A7%E6%8B%89%E9%93%BE",
+          "picUrl": "",
+          "price": "",
+          "shopTitle": "1688搜索",
+          "itemId": "",
+          "score": null,
+          "source": "keyword_search"
+        },
+        {
+          "part": "shoes",
+          "title": "黑色绒面不过膝短筒靴 低跟侧拉链 搜索结果",
+          "url": "https://search.jd.com/Search?keyword=%E9%BB%91%E8%89%B2%E7%BB%92%E9%9D%A2%E4%B8%8D%E8%BF%87%E8%86%9D%E7%9F%AD%E7%AD%92%E9%9D%B4%20%E4%BD%8E%E8%B7%9F%E4%BE%A7%E6%8B%89%E9%93%BE",
+          "picUrl": "",
+          "price": "",
+          "shopTitle": "京东搜索",
+          "itemId": "",
+          "score": null,
+          "source": "keyword_search"
+        }
+      ],
+      "providerMeta": {
+        "analysisSource": "dashscope",
+        "productSource": "keyword_search",
+        "pixelProvider": "openai-image",
+        "pixelModel": "dall-e-2",
+        "importedFrom": "example/穿搭测试.jpg"
+      },
+      "sourceLabel": "本地示例图",
+      "source": "example",
+      "creator": "example/穿搭测试.jpg",
+      "likes": "本地",
+      "liked": true,
+      "outfit": 0,
+      "hair": 0,
+      "skin": 0,
+      "savedAt": "2026-05-24T05:52:33.137Z",
+      "date": "05-24"
+    }
+  ]
+}

@@ -152,10 +152,38 @@
     });
 
     const generated = await generatePixelAvatarForRecognitionResult(result);
-    const outfit = saveRecognizedOutfit({
+    let outfitPayload = buildOutfitFromRecognitionResult({
       ...(result || {}),
       pixelAvatarUrl: generated.pixelAvatarUrl
     }, originalImageInput);
+
+    if (typeof root.app.api?.persistOutfit === 'function') {
+      try {
+        outfitPayload = await root.app.api.persistOutfit(outfitPayload);
+        logFrontend('persist_outfit_succeeded', {
+          outfitId: outfitPayload.id,
+          originalImageUrl: outfitPayload.originalImageUrl || '',
+          pixelAvatarUrl: outfitPayload.pixelAvatarUrl || ''
+        });
+      } catch (error) {
+        logFrontend('persist_outfit_failed_using_runtime_state', {
+          outfitId: outfitPayload.id
+        }, error);
+      }
+    }
+
+    const outfit = root.app.addOutfit(outfitPayload);
+    if (typeof root.app.setCurrentOutfitId === 'function') {
+      root.app.setCurrentOutfitId(outfit.id);
+    }
+
+    logFrontend('save_recognized_outfit_succeeded', {
+      outfitId: outfit.id,
+      name: outfit.name,
+      tagCount: outfit.clothingTags.length,
+      productLinkCount: outfit.productLinks.length,
+      analysisSource: outfit.providerMeta?.analysisSource || ''
+    });
 
     logFrontend('save_recognized_outfit_with_pixel_succeeded', {
       outfitId: outfit.id,

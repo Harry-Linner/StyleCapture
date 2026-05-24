@@ -7,6 +7,7 @@ const { getConfig } = require('./backend/config');
 const { enrichOutfit } = require('./backend/services/outfit-enrichment');
 const { generatePixelAvatar } = require('./backend/services/pixel-avatar');
 const { proxyDeepSeekChat } = require('./backend/services/chat-proxy');
+const { persistOutfit, readWardrobeItems } = require('./backend/services/wardrobe-store');
 const { appendLog, readLogs, clearLogs, createScopedLogger, createTraceId } = require('./backend/lib/logger');
 
 const ROOT_DIR = __dirname;
@@ -27,6 +28,8 @@ const MIME_TYPES = {
   '.png': 'image/png',
   '.jpg': 'image/jpeg',
   '.jpeg': 'image/jpeg',
+  '.webp': 'image/webp',
+  '.gif': 'image/gif',
   '.svg': 'image/svg+xml',
   '.ico': 'image/x-icon',
   '.txt': 'text/plain; charset=utf-8',
@@ -214,6 +217,52 @@ async function handlePixelAvatar(request, response) {
   }
 }
 
+async function handleWardrobeItemsWrite(request, response) {
+  let payload;
+  const logger = request.log;
+
+  try {
+    payload = await readRequestBody(request);
+  } catch (error) {
+    logger.error('http', 'request_body_invalid', error, { route: '/api/wardrobe/items' });
+    sendJson(response, 400, { error: error.message, traceId: request.traceId });
+    return;
+  }
+
+  try {
+    const outfit = await persistOutfit(payload?.outfit || payload, {
+      appendDuplicate: Boolean(payload?.appendDuplicate)
+    });
+    logger.info('http', 'wardrobe_item_persisted', {
+      route: '/api/wardrobe/items',
+      outfitId: outfit.id,
+      hasOriginalImageUrl: Boolean(outfit.originalImageUrl),
+      hasPixelAvatarUrl: Boolean(outfit.pixelAvatarUrl)
+    });
+    sendJson(response, 200, {
+      success: true,
+      data: outfit,
+      traceId: request.traceId
+    });
+  } catch (error) {
+    logger.error('http', 'wardrobe_item_persist_failed', error, { route: '/api/wardrobe/items' });
+    sendJson(response, error.statusCode || 500, {
+      success: false,
+      error: error.message || 'wardrobe item persist failed',
+      traceId: request.traceId
+    });
+  }
+}
+
+function handleWardrobeItemsRead(response) {
+  sendJson(response, 200, {
+    success: true,
+    data: {
+      outfits: readWardrobeItems()
+    }
+  });
+}
+
 async function handleDebugLogWrite(request, response) {
   let payload;
   const logger = request.log;
@@ -352,6 +401,21 @@ const server = http.createServer(async (request, response) => {
     }
 
     await handleDebugLogWrite(request, response);
+    return;
+  }
+
+  if (requestUrl.pathname === '/api/wardrobe/items') {
+    if (request.method === 'GET') {
+      handleWardrobeItemsRead(response);
+      return;
+    }
+
+    if (request.method === 'POST') {
+      await handleWardrobeItemsWrite(request, response);
+      return;
+    }
+
+    sendJson(response, 405, { error: 'method not allowed' });
     return;
   }
 

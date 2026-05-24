@@ -6,13 +6,16 @@ const { createHttpError, readJsonBody, sendJson, sendNoContent, setCorsHeaders }
 const { generatePixelAvatar } = require('./services/pixel-avatar');
 const { proxyDeepSeekChat } = require('./services/chat-proxy');
 const { enrichOutfit } = require('./services/outfit-enrichment');
+const { persistOutfit, readWardrobeItems } = require('./services/wardrobe-store');
 
 function createAppServer(options = {}) {
   const config = options.config || getConfig();
   const services = {
     enrichOutfit: options.enrichOutfit || ((payload) => enrichOutfit(payload, config)),
     proxyDeepSeekChat: options.proxyDeepSeekChat || ((payload) => proxyDeepSeekChat(payload, config)),
-    generatePixelAvatar: options.generatePixelAvatar || ((payload) => generatePixelAvatar(payload, config))
+    generatePixelAvatar: options.generatePixelAvatar || ((payload) => generatePixelAvatar(payload, config)),
+    persistOutfit: options.persistOutfit || ((payload) => persistOutfit(payload)),
+    readWardrobeItems: options.readWardrobeItems || (() => readWardrobeItems())
   };
 
   return http.createServer(async (req, res) => {
@@ -70,6 +73,28 @@ function createAppServer(options = {}) {
           data
         });
         return;
+      }
+
+      if (url.pathname === '/api/wardrobe/items') {
+        if (req.method === 'GET') {
+          sendJson(res, 200, {
+            success: true,
+            data: {
+              outfits: services.readWardrobeItems()
+            }
+          });
+          return;
+        }
+
+        if (req.method === 'POST') {
+          const payload = await readJsonBody(req);
+          const data = await services.persistOutfit(payload?.outfit || payload);
+          sendJson(res, 200, {
+            success: true,
+            data
+          });
+          return;
+        }
       }
 
       throw createHttpError(404, 'Not found');

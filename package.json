@@ -3,6 +3,7 @@
   "private": true,
   "scripts": {
     "start": "node server.js",
+    "import:example": "node scripts/import-example-outfit.js",
     "test": "node --test tests/*.test.js"
   }
 }

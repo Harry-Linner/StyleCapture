@@ -1,6 +1,7 @@
 function buildSearchLinks(featureJson) {
   const garments = Array.isArray(featureJson?.garments) ? featureJson.garments : [];
   const candidates = garments.length > 0 ? garments : [{ part: 'outfit', searchQuery: featureJson?.summary || '穿搭' }];
+  const seenQueries = new Set();
   const platforms = [
     {
       shopTitle: '淘宝搜索',
@@ -22,7 +23,14 @@ function buildSearchLinks(featureJson) {
     }
   ];
 
-  return candidates.slice(0, 4).flatMap((garment) => {
+  return candidates.filter((garment) => {
+    const query = String(garment.searchQuery || garment.category || featureJson?.summary || '穿搭').trim() || '穿搭';
+    if (seenQueries.has(query)) {
+      return false;
+    }
+    seenQueries.add(query);
+    return true;
+  }).slice(0, 4).flatMap((garment) => {
     const query = String(garment.searchQuery || garment.category || featureJson?.summary || '穿搭').trim() || '穿搭';
     return platforms.map((platform) => ({
       part: garment.part || 'outfit',
